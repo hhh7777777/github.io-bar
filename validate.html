@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>共享信息库校验</title>
+<style>body{font:16px/1.7 Arial,sans-serif;max-width:950px;margin:4% auto;background:#f5f5f5;padding:0 5%}button,a{cursor:pointer;color:black}textarea,pre{box-sizing:border-box;width:100%;background:white;border:1px solid #aaa;padding:18px;font:15px/2 monospace;white-space:pre;overflow:auto}button{border:0;background:black;color:white;padding:12px 20px;margin-right:8px}button+button{background:#ddd;color:#111}textarea{height:180px}small{color:#555}select{padding:6px}</style>
+<a href="index.html#works">← 作品集</a><h1>共享信息库校验</h1><p>以 Python 工具中的 A01 表为例，演示表头顺序校验、部门别名映射和缺失值定位。可直接粘贴 Excel 中的单元格，列之间用制表符分隔。内容只在当前页面处理。</p>
+<label>校验方式　<select id="mode"><option>允许部门别名</option><option>严格匹配原表头</option></select></label><p><textarea id="input" aria-label="表格内容" wrap="off"></textarea></p>
+<button id="check">运行校验</button><button id="reset">恢复示例</button><pre aria-live="polite" id="result"></pre>
+<script>
+const cols='序号 模块 项目 信息分类 标准版中文 标准版英文 中英双语版 Word版 责任部门 更新频率'.split(' '),q=id=>document.getElementById(id);
+function check(){const [h,...rows]=q('input').value.replace(/\r/g,'').replace(/\n+$/,'').split('\n').map(r=>r.split('\t'));let report=[];
+if(!q('mode').selectedIndex)for(let i in h)if(['部门','归属单位','对接部门','管理部门'].includes(h[i].trim()))h[i]='责任部门';
+if(h.length!==cols.length)report.push('表头应有 10 列，当前为 '+h.length+' 列。');
+cols.forEach((v,i)=>{if(h[i]!==v)report.push('第 '+(i+1)+' 列应为「'+v+'」')});
+if(!report.length){if(!rows.length)report.push('请至少粘贴一行数据。');rows.forEach((r,i)=>{if(r.length!==cols.length)report.push('第 '+(i+2)+' 行列数异常');cols.forEach((v,j)=>{if(!r[j]?.trim()||r[j].trim().toLowerCase()==='nan')report.push('第 '+(i+2)+' 行 · '+v+' 缺失')})})}
+q('result').textContent=report.join('\n')||rows.length+' 行数据通过结构与缺失值校验。'}
+function reset(){q('input').value=cols.join('\t').replace('责任部门','部门')+'\n1\t活动\t交流会\t简介\t有\t有\t有\t有\t\t每月';q('mode').selectedIndex=0;check()}
+q('check').onclick=check;q('reset').onclick=reset;q('mode').onchange=check;reset()
+</script></html>

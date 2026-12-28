@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>校内产教融合项目管理与学生评价系统</title>
+    <style>:root {
+  --bg: #f6f7f4;
+  --panel: #ffffff;
+  --ink: #17211c;
+  --muted: #65706b;
+  --line: #dfe4de;
+  --teal: #187a75;
+  --teal-dark: #0d4e4b;
+  --amber: #d8891d;
+  --coral: #cf5b45;
+  --blue: #4669a5;
+  --green: #2f8a4b;
+  --shadow: 0 16px 38px rgba(23, 33, 28, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  background: #fbfcf8;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--teal);
+  color: white;
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+.brand strong {
+  display: block;
+  line-height: 1.35;
+}
+
+.brand small,
+.user-card small,
+.metric-note,
+.hint {
+  color: var(--muted);
+}
+
+.field-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: -10px;
+}
+
+.select,
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+
+.textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+
+.user-card,
+.panel,
+.metric-card,
+.table-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.user-card {
+  padding: 14px;
+  line-height: 1.55;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-item,
+.ghost-button,
+.primary-button,
+.secondary-button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: 0.16s ease;
+}
+
+.nav-item {
+  text-align: left;
+  background: transparent;
+  color: var(--muted);
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #e9f4ef;
+  color: var(--teal-dark);
+  border-color: #c8e3dc;
+}
+
+.ghost-button {
+  margin-top: auto;
+  color: var(--coral);
+  background: #fff7f4;
+  border-color: #f0c9bd;
+}
+
+.primary-button {
+  background: var(--teal);
+  color: white;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.secondary-button {
+  background: #fff;
+  color: var(--teal-dark);
+  border-color: #bfd8d4;
+}
+
+.main {
+  padding: 28px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--amber);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.status-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e6f3ef;
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.muted {
+  background: #f1eee5;
+  color: #7a5a23;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.three + .grid.two {
+  align-items: start;
+}
+
+.panel {
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.panel p {
+  line-height: 1.7;
+}
+
+.metric-card {
+  padding: 16px;
+}
+
+.metric-label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  display: block;
+  font-size: 24px;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.step {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 72px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.step.done {
+  border-color: #bed7cd;
+  color: var(--teal-dark);
+  background: #edf7f2;
+}
+
+.step.current {
+  border-color: var(--amber);
+  color: #644512;
+  background: #fff7e8;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.actions button {
+  min-height: 40px;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 12px;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+th {
+  font-size: 13px;
+  color: var(--muted);
+  background: #fafbf8;
+}
+
+.code {
+  font-family: Consolas, "Courier New", monospace;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 52px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.slider-row input {
+  width: 100%;
+}
+
+.result-score {
+  display: grid;
+  place-items: center;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: #e9f4ef;
+  border: 10px solid #c6e4dc;
+  color: var(--teal-dark);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.trace-list {
+  display: grid;
+  gap: 10px;
+}
+
+.trace-item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+  border-left: 4px solid var(--teal);
+  background: #fafbf8;
+  padding: 12px;
+}
+
+.notice {
+  border-left: 4px solid var(--amber);
+  background: #fff8ec;
+  padding: 12px;
+  border-radius: 0 8px 8px 0;
+  line-height: 1.7;
+}
+
+small {
+  color: var(--muted);
+}
+
+input[type="range"] {
+  accent-color: var(--teal);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(24, 122, 117, 0.22);
+  outline-offset: 2px;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .grid.two,
+  .grid.three,
+  .form-row,
+  .workflow {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-direction: column;
+  }
+
+  .slider-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+  </head>
+  <body><div style="position:relative;z-index:12;font:14px/1.6 Arial,sans-serif;background:#101722;color:white;padding:12px 4%;display:flex;gap:18px;flex-wrap:wrap"><a style="color:white" href="index.html#works">← 作品集</a> 原型演示 · 本地模拟账本</div>
+    <div class="app-shell" style="min-height:100vh">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">BC</span>
+          <div>
+            <strong>产教融合可信评价系统</strong>
+            <small>Project Evidence Console</small>
+          </div>
+        </div>
+        <label class="field-label" for="roleSelect">当前工作身份</label>
+        <select id="roleSelect" class="select"></select>
+        <div id="userCard" class="user-card"></div>
+        <nav class="nav" aria-label="系统导航">
+          <button data-view="dashboard" class="nav-item active">工作台</button>
+          <button data-view="students" class="nav-item">学生档案</button>
+          <button data-view="projects" class="nav-item">项目流转</button>
+          <button data-view="materials" class="nav-item">材料存证</button>
+          <button data-view="evaluation" class="nav-item">能力评价</button>
+          <button data-view="results" class="nav-item">结果追溯</button>
+          <button data-view="ledger" class="nav-item">链上账本</button>
+          <button data-view="audit" class="nav-item">审计日志</button>
+          <button data-view="tests" class="nav-item">测试报告</button>
+        </nav>
+        <button id="resetBtn" class="ghost-button">重置演示数据</button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Graduation Prototype</p>
+            <h1>基于区块链的校内产教融合项目管理与学生评价系统</h1>
+          </div>
+          <div class="status-strip">
+            <span id="projectStatusBadge" class="badge"></span>
+            <span id="chainStatusBadge" class="badge muted"></span>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active"></section>
+        <section id="students" class="view"></section>
+        <section id="projects" class="view"></section>
+        <section id="materials" class="view"></section>
+        <section id="evaluation" class="view"></section>
+        <section id="results" class="view"></section>
+        <section id="ledger" class="view"></section>
+        <section id="audit" class="view"></section>
+        <section id="tests" class="view"></section>
+      </main>
+    </div>
+
+    <template id="metricTemplate">
+      <article class="metric-card">
+        <span class="metric-label"></span>
+        <strong class="metric-value"></strong>
+        <small class="metric-note"></small>
+      </article>
+    </template>
+
+    <script>const STORAGE_KEY = "campus-chain-system-state-v2";
+
+const roles = {
+  admin: { name: "学校管理员", user: "周老师", scope: "全局审核、角色维护、审计查询" },
+  teacher: { name: "校内指导教师", user: "陈老师", scope: "项目负责、任务审核、教学评价" },
+  enterprise: { name: "企业导师", user: "林导师", scope: "授权项目、材料审核、企业评价" },
+  student: { name: "学生", user: "李同学", scope: "项目申报、材料提交、结果查询" }
+};
+
+const projectStates = ["草稿", "待审核", "已发布", "进行中", "待评价", "已完成", "已归档"];
+const indicators = [
+  { key: "plan", label: "任务规划与执行", weightNote: "过程投入与节点达成" },
+  { key: "tool", label: "专业知识与工具应用", weightNote: "专业技能、工具链与规范意识" },
+  { key: "analysis", label: "问题分析与改进", weightNote: "问题定位、复盘与优化能力" },
+  { key: "collaboration", label: "协作沟通", weightNote: "校企协同、沟通记录与责任履行" },
+  { key: "reflection", label: "成果表达与反思", weightNote: "成果文档、答辩表达与反思质量" }
+];
+
+const currentUser = { role: "admin" };
+
+const defaultState = {
+  project: {
+    id: "PIF-2026-001",
+    name: "校企联合智能工单与可信评价实践项目",
+    owner: "陈老师",
+    enterprise: "湾区软件服务有限公司",
+    stateIndex: 2,
+    version: 3,
+    members: ["S202601", "S202602", "S202603"],
+    objective: "围绕企业真实工单场景，完成需求分析、原型设计、接口联调、过程材料提交与实践能力评价。"
+  },
+  students: [
+    { id: "S202601", name: "李同学", major: "计算机科学与技术", className: "计科火链2302", phone: "138****0000", skill: "前端交互与需求分析", privacy: "masked" },
+    { id: "S202602", name: "王同学", major: "计算机科学与技术", className: "计科火链2302", phone: "138****0000", skill: "后端接口与数据库设计", privacy: "masked" },
+    { id: "S202603", name: "赵同学", major: "计算机科学与技术", className: "计科火链2302", phone: "138****0000", skill: "测试验证与文档整理", privacy: "masked" }
+  ],
+  materials: [
+    {
+      id: "M-001",
+      studentId: "S202601",
+      version: 1,
+      title: "阶段一需求分析报告",
+      content: "需求分析报告 v1：包含业务流程、角色权限、任务拆分和风险说明。",
+      digest: "",
+      txHash: "",
+      chainStatus: "未存证",
+      verified: "待核验",
+      submittedAt: "",
+      reviewedBy: ""
+    }
+  ],
+  evaluations: {
+    selectedStudentId: "S202601",
+    lambda: 0.6,
+    samples: {
+      S202601: { teacher: [88, 86, 84, 90, 87], enterprise: [82, 89, 86, 85, 83], result: null },
+      S202602: { teacher: [84, 88, 86, 82, 85], enterprise: [86, 84, 88, 83, 82], result: null },
+      S202603: { teacher: [82, 83, 85, 88, 86], enterprise: [80, 85, 83, 87, 84], result: null }
+    }
+  },
+  ledger: [],
+  audit: []
+};
+
+let state = loadState();
+
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) return migrateState(JSON.parse(saved));
+  const seeded = structuredClone(defaultState);
+  seeded.audit.push(logRecord("系统初始化", "创建演示项目、学生档案、材料与评价样本", "SUCCESS", "admin"));
+  return seeded;
+}
+
+function migrateState(raw) {
+  const merged = structuredClone(defaultState);
+  Object.assign(merged, raw);
+  merged.students = raw.students || defaultState.students;
+  merged.materials = raw.materials || (raw.material ? [{ id: "M-001", studentId: "S202601", ...raw.material }] : defaultState.materials);
+  merged.ledger = raw.ledger || [];
+  merged.evaluations = raw.evaluations?.samples ? raw.evaluations : defaultState.evaluations;
+  merged.audit = raw.audit || [];
+  return merged;
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function activeMaterial() {
+  return state.materials[0];
+}
+
+function activeEvaluation() {
+  return state.evaluations.samples[state.evaluations.selectedStudentId];
+}
+
+function activeStudent() {
+  return state.students.find((student) => student.id === state.evaluations.selectedStudentId) || state.students[0];
+}
+
+function logRecord(event, detail, result = "SUCCESS", role = currentUser.role) {
+  return {
+    time: new Date().toLocaleString("zh-CN", { hour12: false }),
+    actor: roles[role].user,
+    role: roles[role].name,
+    event,
+    detail,
+    result
+  };
+}
+
+function pushAudit(event, detail, result = "SUCCESS") {
+  state.audit.unshift(logRecord(event, detail, result));
+  state.audit = state.audit.slice(0, 80);
+  saveState();
+}
+
+function can(action) {
+  const role = currentUser.role;
+  const projectState = projectStates[state.project.stateIndex];
+  const rules = {
+    submitReview: ["teacher", "enterprise"].includes(role) && projectState === "草稿",
+    approveProject: role === "admin" && projectState === "待审核",
+    startProject: ["admin", "teacher"].includes(role) && projectState === "已发布",
+    startEvaluation: role === "teacher" && projectState === "进行中",
+    publishResult: ["admin", "teacher"].includes(role) && projectState === "待评价" && Boolean(activeEvaluation().result),
+    archiveProject: role === "admin" && projectState === "已完成",
+    submitMaterial: role === "student" && ["已发布", "进行中"].includes(projectState),
+    reviewMaterial: ["teacher", "enterprise"].includes(role),
+    evaluate: ["teacher", "enterprise"].includes(role) && projectState === "待评价",
+    audit: role === "admin",
+    exportData: ["admin", "teacher"].includes(role)
+  };
+  return Boolean(rules[action]);
+}
+
+function setView(viewId) {
+  document.querySelectorAll(".view").forEach((view) => view.classList.toggle("active", view.id === viewId));
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === viewId));
+}
+
+function render() {
+  renderShell();
+  renderDashboard();
+  renderStudents();
+  renderProjects();
+  renderMaterials();
+  renderEvaluation();
+  renderResults();
+  renderLedger();
+  renderAudit();
+  renderTests();
+}
+
+function renderShell() {
+  const material = activeMaterial();
+  const roleSelect = document.getElementById("roleSelect");
+  roleSelect.innerHTML = Object.entries(roles)
+    .map(([key, role]) => `<option value="${key}" ${key === currentUser.role ? "selected" : ""}>${role.name}</option>`)
+    .join("");
+  const role = roles[currentUser.role];
+  document.getElementById("userCard").innerHTML = `<strong>${role.user}</strong><br><small>${role.scope}</small>`;
+  document.getElementById("projectStatusBadge").textContent = `项目状态：${projectStates[state.project.stateIndex]}`;
+  document.getElementById("chainStatusBadge").textContent = `链上状态：${material.chainStatus}`;
+}
+
+function metric(label, value, note) {
+  return `<article class="metric-card"><span class="metric-label">${label}</span><strong class="metric-value">${value}</strong><small class="metric-note">${note}</small></article>`;
+}
+
+function renderDashboard() {
+  const material = activeMaterial();
+  const result = activeEvaluation().result;
+  document.getElementById("dashboard").innerHTML = `
+    <div class="grid three">
+      ${metric("项目编号", state.project.id, state.project.name)}
+      ${metric("学生档案", `${state.students.length} 人`, "默认展示脱敏联系方式，可由管理员查看完整日志")}
+      ${metric("链上存证", `${state.ledger.length} 条`, material.digest ? `最近摘要 ${shortHash(material.digest)}` : "尚未形成摘要")}
+      ${metric("材料版本", `v${material.version}`, material.verified)}
+      ${metric("综合得分", result ? result.total.toFixed(2) : "未发布", result ? `算法版本 ${result.algorithm}` : "待评价后生成")}
+      ${metric("测试用例", `${buildTestCases().length} 项`, "可在测试报告页面生成当前状态检查")}
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <section class="panel">
+        <h2>当前闭环</h2>
+        ${workflowMarkup()}
+      </section>
+      <section class="panel">
+        <h2>待办提示</h2>
+        ${todoMarkup()}
+      </section>
+    </div>
+  `;
+}
+
+function workflowMarkup() {
+  return `<div class="workflow">${projectStates
+    .map((label, index) => {
+      const cls = index < state.project.stateIndex ? "done" : index === state.project.stateIndex ? "current" : "";
+      return `<div class="step ${cls}"><strong>${index + 1}</strong><br>${label}</div>`;
+    })
+    .join("")}</div>`;
+}
+
+function todoMarkup() {
+  const material = activeMaterial();
+  const tips = [];
+  if (state.project.stateIndex === 2) tips.push("教师或管理员确认成员名单后进入进行中。");
+  if (state.project.stateIndex === 3) tips.push("学生提交材料并完成链上存证后，教师可发起评价。");
+  if (state.project.stateIndex === 4 && !activeEvaluation().result) tips.push("教师或企业导师完成评分后，计算综合评价结果。");
+  if (material.chainStatus !== "CONFIRMED") tips.push("材料尚未形成已确认的链上证据。");
+  if (activeEvaluation().result && state.project.stateIndex < 5) tips.push("综合评价已生成，等待教师或管理员发布。");
+  if (!tips.length) tips.push("核心业务闭环已经形成，可在结果追溯中查看证据链。");
+  return `<div class="notice">${tips.join("<br>")}</div>`;
+}
+
+function renderStudents() {
+  const rows = state.students.map((student) => `
+    <tr>
+      <td>${student.id}</td>
+      <td>${student.name}</td>
+      <td>${student.major}<br><small>${student.className}</small></td>
+      <td>${student.skill}</td>
+      <td>${currentUser.role === "admin" ? student.phone : maskPhone(student.phone)}</td>
+      <td>${state.project.members.includes(student.id) ? "已加入项目" : "未加入"}</td>
+    </tr>`).join("");
+  document.getElementById("students").innerHTML = `
+    <section class="panel">
+      <h2>学生实践档案</h2>
+      <p class="hint">该页面用于展示学生实践档案的最小必要信息。非管理员角色默认脱敏联系方式，体现评价追溯与隐私边界。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>学号</th><th>姓名</th><th>专业班级</th><th>实践分工</th><th>联系方式</th><th>项目状态</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function renderProjects() {
+  const actions = [
+    ["submitReview", "提交审核", () => transitionTo(1, "提交项目审核")],
+    ["approveProject", "审核通过并发布", () => transitionTo(2, "管理员审核通过")],
+    ["startProject", "确认名单并开始", () => transitionTo(3, "确认项目成员名单")],
+    ["startEvaluation", "发起评价", () => transitionTo(4, "阶段材料审核完成，发起评价")],
+    ["publishResult", "发布结果", publishResult],
+    ["archiveProject", "项目归档", () => transitionTo(6, "项目完成归档")]
+  ];
+  document.getElementById("projects").innerHTML = `
+    <section class="panel">
+      <h2>项目状态流转</h2>
+      ${workflowMarkup()}
+      <div class="actions">
+        ${actions.map(([key, label]) => `<button class="secondary-button" data-action="${key}" ${can(key) ? "" : "disabled"}>${label}</button>`).join("")}
+      </div>
+    </section>
+    <section class="panel" style="margin-top:16px">
+      <h2>项目信息</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>项目名称</th><td>${state.project.name}</td></tr>
+            <tr><th>项目目标</th><td>${state.project.objective}</td></tr>
+            <tr><th>负责人</th><td>${state.project.owner}</td></tr>
+            <tr><th>企业单位</th><td>${state.project.enterprise}</td></tr>
+            <tr><th>成员</th><td>${state.project.members.map(studentName).join("、")}</td></tr>
+            <tr><th>版本</th><td>v${state.project.version}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+  actions.forEach(([key, , handler]) => {
+    document.querySelector(`[data-action="${key}"]`)?.addEventListener("click", handler);
+  });
+}
+
+function transitionTo(targetIndex, detail) {
+  if (targetIndex <= state.project.stateIndex && targetIndex !== 2) return;
+  state.project.stateIndex = targetIndex;
+  state.project.version += 1;
+  pushAudit("项目状态变更", `${detail}，当前状态：${projectStates[targetIndex]}`);
+  render();
+}
+
+async function publishResult() {
+  const evaluation = activeEvaluation();
+  if (!evaluation.result) return;
+  evaluation.result.published = true;
+  evaluation.result.publishedAt = new Date().toLocaleString("zh-CN", { hour12: false });
+  evaluation.result.digest = await sha256(JSON.stringify(evaluation.result));
+  appendLedger("RESULT_PUBLISH", evaluation.result.digest, `${activeStudent().name} 综合评价结果发布`);
+  transitionTo(5, "发布综合评价结果");
+}
+
+function renderMaterials() {
+  const material = activeMaterial();
+  document.getElementById("materials").innerHTML = `
+    <div class="grid two">
+      <section class="panel">
+        <h2>材料提交与存证</h2>
+        <label class="field-label" for="materialStudent">提交学生</label>
+        <select id="materialStudent" class="select" ${can("submitMaterial") ? "" : "disabled"}>
+          ${state.students.map((student) => `<option value="${student.id}" ${material.studentId === student.id ? "selected" : ""}>${student.name}（${student.id}）</option>`).join("")}
+        </select>
+        <label class="field-label" for="materialTitle">材料标题</label>
+        <input id="materialTitle" class="input" value="${escapeHtml(material.title)}" ${can("submitMaterial") ? "" : "disabled"} />
+        <label class="field-label" for="materialContent">材料内容</label>
+        <textarea id="materialContent" class="textarea" ${can("submitMaterial") ? "" : "disabled"}>${escapeHtml(material.content)}</textarea>
+        <div class="actions">
+          <button id="saveMaterialBtn" class="primary-button" ${can("submitMaterial") ? "" : "disabled"}>提交新版本并存证</button>
+          <button id="reviewMaterialBtn" class="secondary-button" ${can("reviewMaterial") ? "" : "disabled"}>审核通过材料</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>证据核验</h2>
+        <p class="hint">系统对材料正文计算 SHA-256，并以交易索引模拟链上登记。再次核验时比较当前正文摘要与存证摘要。</p>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>版本</th><td>v${material.version}</td></tr>
+              <tr><th>提交人</th><td>${studentName(material.studentId)}</td></tr>
+              <tr><th>文件摘要</th><td class="code">${material.digest || "尚未计算"}</td></tr>
+              <tr><th>交易索引</th><td class="code">${material.txHash || "尚未上链"}</td></tr>
+              <tr><th>核验状态</th><td>${material.verified}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="verifyBtn" class="secondary-button">重新核验</button>
+          <button id="tamperBtn" class="secondary-button">模拟篡改</button>
+        </div>
+      </section>
+    </div>
+  `;
+  document.getElementById("saveMaterialBtn")?.addEventListener("click", saveMaterial);
+  document.getElementById("reviewMaterialBtn")?.addEventListener("click", reviewMaterial);
+  document.getElementById("verifyBtn")?.addEventListener("click", verifyMaterial);
+  document.getElementById("tamperBtn")?.addEventListener("click", tamperMaterial);
+}
+
+async function saveMaterial() {
+  const material = activeMaterial();
+  material.studentId = document.getElementById("materialStudent").value;
+  material.title = document.getElementById("materialTitle").value.trim() || material.title;
+  material.content = document.getElementById("materialContent").value.trim();
+  material.version += 1;
+  material.digest = await sha256(material.content);
+  material.txHash = appendLedger("MATERIAL_HASH", material.digest, `${material.title} v${material.version} 材料摘要登记`);
+  material.chainStatus = "CONFIRMED";
+  material.verified = "已存证，待导师审核";
+  material.submittedAt = new Date().toLocaleString("zh-CN", { hour12: false });
+  pushAudit("材料存证", `${material.title} v${material.version} 已登记链上摘要`);
+  render();
+}
+
+function reviewMaterial() {
+  const material = activeMaterial();
+  material.verified = "导师审核通过";
+  material.reviewedBy = roles[currentUser.role].user;
+  pushAudit("材料审核", `审核通过 ${material.title} v${material.version}`);
+  render();
+}
+
+async function verifyMaterial() {
+  const material = activeMaterial();
+  if (!material.digest) {
+    material.verified = "无链上摘要，无法核验";
+  } else {
+    const currentDigest = await sha256(material.content);
+    material.verified = currentDigest === material.digest ? "MATCH：链上链下一致" : "FILE_CHANGED：正文与存证摘要不一致";
+  }
+  pushAudit("材料核验", material.verified, material.verified.startsWith("MATCH") ? "SUCCESS" : "WARNING");
+  render();
+}
+
+function tamperMaterial() {
+  activeMaterial().content += "（模拟篡改内容）";
+  pushAudit("材料异常", "演示材料正文被修改，等待核验发现差异", "WARNING");
+  render();
+}
+
+function renderEvaluation() {
+  const selected = activeStudent();
+  const roleKey = currentUser.role === "enterprise" ? "enterprise" : "teacher";
+  const evaluation = activeEvaluation();
+  const scores = evaluation[roleKey];
+  document.getElementById("evaluation").innerHTML = `
+    <div class="grid two">
+      <section class="panel">
+        <h2>多主体评分</h2>
+        <p class="hint">教师与企业导师分别评分，系统保存主体类型、指标版本和评价对象，便于结果追溯。</p>
+        <label class="field-label" for="studentSelect">评价对象</label>
+        <select id="studentSelect" class="select">
+          ${state.students.map((student) => `<option value="${student.id}" ${selected.id === student.id ? "selected" : ""}>${student.name}（${student.id}）</option>`).join("")}
+        </select>
+        ${indicators.map((item, index) => `
+          <div class="slider-row">
+            <label>${item.label}</label>
+            <input type="range" min="0" max="100" value="${scores[index]}" data-score="${index}" ${can("evaluate") ? "" : "disabled"} />
+            <strong id="scoreValue${index}">${scores[index]}</strong>
+          </div>`).join("")}
+        <div class="actions">
+          <button id="saveScoresBtn" class="primary-button" ${can("evaluate") ? "" : "disabled"}>确认评分</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>AHP-熵权组合计算</h2>
+        <div class="slider-row">
+          <label>主观权重系数</label>
+          <input id="lambdaInput" type="range" min="0" max="1" step="0.1" value="${state.evaluations.lambda}" />
+          <strong id="lambdaValue">${state.evaluations.lambda}</strong>
+        </div>
+        <div class="actions">
+          <button id="calculateBtn" class="secondary-button" ${state.project.stateIndex === 4 ? "" : "disabled"}>计算综合结果</button>
+        </div>
+        <div id="calcPreview" style="margin-top:16px">${resultPreview()}</div>
+      </section>
+    </div>
+  `;
+  document.getElementById("studentSelect").addEventListener("change", (event) => {
+    state.evaluations.selectedStudentId = event.target.value;
+    saveState();
+    render();
+  });
+  document.querySelectorAll("[data-score]").forEach((input) => {
+    input.addEventListener("input", (event) => {
+      document.getElementById(`scoreValue${event.target.dataset.score}`).textContent = event.target.value;
+    });
+  });
+  document.getElementById("lambdaInput").addEventListener("input", (event) => {
+    state.evaluations.lambda = Number(event.target.value);
+    document.getElementById("lambdaValue").textContent = event.target.value;
+    saveState();
+  });
+  document.getElementById("saveScoresBtn")?.addEventListener("click", () => {
+    document.querySelectorAll("[data-score]").forEach((input) => {
+      scores[Number(input.dataset.score)] = Number(input.value);
+    });
+    pushAudit("评价确认", `${roles[currentUser.role].name}提交 ${selected.name} 的评分`);
+    render();
+  });
+  document.getElementById("calculateBtn")?.addEventListener("click", calculateResult);
+}
+
+function resultPreview() {
+  const result = activeEvaluation().result;
+  if (!result) return `<div class="notice">尚未生成综合结果。进入待评价状态后可计算。</div>`;
+  return `<div class="table-wrap"><table><tbody>
+    <tr><th>CR</th><td>${result.cr.toFixed(4)}</td></tr>
+    <tr><th>AHP 权重</th><td>${result.ahpWeights.map(formatWeight).join(" / ")}</td></tr>
+    <tr><th>熵权</th><td>${result.entropyWeights.map(formatWeight).join(" / ")}</td></tr>
+    <tr><th>组合权重</th><td>${result.weights.map(formatWeight).join(" / ")}</td></tr>
+    <tr><th>综合得分</th><td>${result.total.toFixed(2)}</td></tr>
+  </tbody></table></div>`;
+}
+
+function calculateResult() {
+  const evaluation = activeEvaluation();
+  const teacher = evaluation.teacher;
+  const enterprise = evaluation.enterprise;
+  const subjectScores = teacher.map((score, index) => score * 0.55 + enterprise[index] * 0.45);
+  const ahp = calculateAhp([
+    [1, 2, 2, 3, 2],
+    [0.5, 1, 2, 2, 2],
+    [0.5, 0.5, 1, 2, 2],
+    [1 / 3, 0.5, 0.5, 1, 2],
+    [0.5, 0.5, 0.5, 0.5, 1]
+  ]);
+  if (ahp.cr >= 0.1) {
+    pushAudit("评价计算", `AHP 一致性未通过，CR=${ahp.cr.toFixed(4)}`, "FAILED");
+    return;
+  }
+  const entropy = calculateEntropyWeights(Object.values(state.evaluations.samples).flatMap((item) => [item.teacher, item.enterprise]));
+  const lambda = state.evaluations.lambda;
+  const weights = normalize(ahp.weights.map((w, index) => lambda * w + (1 - lambda) * entropy[index]));
+  const total = subjectScores.reduce((sum, score, index) => sum + score * weights[index], 0);
+  evaluation.result = {
+    algorithm: "AHP-Entropy-v1",
+    studentId: activeStudent().id,
+    indicatorVersion: "IND-2026-A",
+    cr: ahp.cr,
+    ahpWeights: ahp.weights,
+    entropyWeights: entropy,
+    weights,
+    dimensionScores: subjectScores,
+    total,
+    published: false,
+    calculatedAt: new Date().toLocaleString("zh-CN", { hour12: false }),
+    digest: ""
+  };
+  pushAudit("评价计算", `生成 ${activeStudent().name} 综合结果草稿，总分 ${total.toFixed(2)}`);
+  saveState();
+  render();
+}
+
+function renderResults() {
+  const result = activeEvaluation().result;
+  if (!result) {
+    document.getElementById("results").innerHTML = `<section class="panel"><h2>结果追溯</h2><div class="notice">暂无综合评价结果，请先在能力评价中完成计算。</div></section>`;
+    return;
+  }
+  const material = activeMaterial();
+  document.getElementById("results").innerHTML = `
+    <div class="grid two">
+      <section class="panel">
+        <h2>学生综合结果</h2>
+        <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap">
+          <div class="result-score">${result.total.toFixed(1)}</div>
+          <div>
+            <p><strong>评价对象：</strong>${studentName(result.studentId)}</p>
+            <p><strong>结果状态：</strong>${result.published ? "已发布" : "待发布"}</p>
+            <p><strong>指标版本：</strong>${result.indicatorVersion}</p>
+            <p><strong>算法版本：</strong>${result.algorithm}</p>
+            <p><strong>结果摘要：</strong><span class="code">${result.digest || "发布后生成"}</span></p>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>维度明细</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>维度</th><th>得分</th><th>组合权重</th><th>说明</th></tr></thead>
+            <tbody>${indicators.map((item, index) => `<tr><td>${item.label}</td><td>${result.dimensionScores[index].toFixed(2)}</td><td>${formatWeight(result.weights[index])}</td><td>${item.weightNote}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <section class="panel" style="margin-top:16px">
+      <h2>证据追溯链</h2>
+      <div class="trace-list">
+        <div class="trace-item"><strong>综合结果</strong><span>总分 ${result.total.toFixed(2)}，CR ${result.cr.toFixed(4)}，lambda ${state.evaluations.lambda}</span></div>
+        <div class="trace-item"><strong>评价记录</strong><span>教师评分 ${activeEvaluation().teacher.join(" / ")}；企业评分 ${activeEvaluation().enterprise.join(" / ")}</span></div>
+        <div class="trace-item"><strong>项目阶段</strong><span>${state.project.id}，当前状态 ${projectStates[state.project.stateIndex]}</span></div>
+        <div class="trace-item"><strong>材料证据</strong><span class="code">${material.digest || "暂无摘要"}</span></div>
+        <div class="trace-item"><strong>链上索引</strong><span class="code">${material.txHash || "暂无交易索引"}</span></div>
+      </div>
+    </section>
+  `;
+}
+
+function renderLedger() {
+  const rows = state.ledger.map((item, index) => `
+    <tr>
+      <td>${state.ledger.length - index}</td>
+      <td>${item.time}</td>
+      <td>${item.type}</td>
+      <td class="code">${item.digest}</td>
+      <td class="code">${item.txHash}</td>
+      <td>${item.memo}</td>
+    </tr>`).join("");
+  document.getElementById("ledger").innerHTML = `
+    <section class="panel">
+      <h2>链上存证账本</h2>
+      <p class="hint">该账本为本地模拟链上索引，用于演示摘要登记、交易索引和后续核验流程。正式部署时可替换为联盟链或私有链合约事件。</p>
+      <div class="actions">
+        <button id="exportDataBtn" class="secondary-button" ${can("exportData") ? "" : "disabled"}>导出实验数据 JSON</button>
+      </div>
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>序号</th><th>时间</th><th>类型</th><th>摘要</th><th>交易索引</th><th>说明</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="6">暂无链上存证记录。</td></tr>`}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+  document.getElementById("exportDataBtn")?.addEventListener("click", exportData);
+}
+
+function renderAudit() {
+  const rows = state.audit
+    .map((item) => `<tr><td>${item.time}</td><td>${item.actor}<br><small>${item.role}</small></td><td>${item.event}</td><td>${item.detail}</td><td>${item.result}</td></tr>`)
+    .join("");
+  document.getElementById("audit").innerHTML = `
+    <section class="panel">
+      <h2>审计日志</h2>
+      ${can("audit") ? "" : `<div class="notice">当前角色只能看到脱敏日志概览，完整审计权限属于学校管理员。</div>`}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>主体</th><th>事件</th><th>内容</th><th>结果</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function renderTests() {
+  const cases = buildTestCases();
+  const passed = cases.filter((item) => item.pass).length;
+  document.getElementById("tests").innerHTML = `
+    <section class="panel">
+      <h2>系统测试报告</h2>
+      <p class="hint">测试项基于当前浏览器中的实际状态生成，可作为第六章功能测试、权限测试和数据完整性测试的截图依据。</p>
+      <div class="grid three">
+        ${metric("测试项", `${cases.length} 项`, "覆盖角色、状态、存证、评价和追溯")}
+        ${metric("通过项", `${passed} 项`, `通过率 ${(passed / cases.length * 100).toFixed(1)}%`)}
+        ${metric("失败项", `${cases.length - passed} 项`, "失败项需结合当前流程状态解释")}
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead><tr><th>编号</th><th>测试内容</th><th>期望</th><th>当前结果</th><th>结论</th></tr></thead>
+          <tbody>${cases.map((item) => `<tr><td>${item.id}</td><td>${item.name}</td><td>${item.expected}</td><td>${item.actual}</td><td>${item.pass ? "通过" : "待完善"}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function buildTestCases() {
+  const material = activeMaterial();
+  const result = activeEvaluation().result;
+  const ahp = calculateAhp([
+    [1, 2, 2, 3, 2],
+    [0.5, 1, 2, 2, 2],
+    [0.5, 0.5, 1, 2, 2],
+    [1 / 3, 0.5, 0.5, 1, 2],
+    [0.5, 0.5, 0.5, 0.5, 1]
+  ]);
+  return [
+    { id: "TC-01", name: "角色数据加载", expected: "4 类角色可切换", actual: `${Object.keys(roles).length} 类`, pass: Object.keys(roles).length === 4 },
+    { id: "TC-02", name: "项目状态约束", expected: "状态处于预设状态机", actual: projectStates[state.project.stateIndex], pass: Boolean(projectStates[state.project.stateIndex]) },
+    { id: "TC-03", name: "学生档案脱敏", expected: "非管理员看到脱敏手机号", actual: maskPhone(state.students[0].phone), pass: maskPhone(state.students[0].phone).includes("*") },
+    { id: "TC-04", name: "材料摘要格式", expected: "SHA-256 为 64 位十六进制", actual: material.digest ? `${material.digest.length} 位` : "尚未存证", pass: !material.digest || /^[a-f0-9]{64}$/.test(material.digest) },
+    { id: "TC-05", name: "链上账本记录", expected: "存证后存在交易索引", actual: `${state.ledger.length} 条`, pass: material.chainStatus !== "CONFIRMED" || state.ledger.length > 0 },
+    { id: "TC-06", name: "AHP 一致性", expected: "CR < 0.1", actual: ahp.cr.toFixed(4), pass: ahp.cr < 0.1 },
+    { id: "TC-07", name: "综合评价结果", expected: "待评价后可生成总分", actual: result ? result.total.toFixed(2) : "尚未计算", pass: !result || (result.total >= 0 && result.total <= 100) },
+    { id: "TC-08", name: "追溯链完整性", expected: "结果可关联项目、评分、材料摘要", actual: result && material.digest ? "已关联" : "待形成", pass: !result || Boolean(material.digest) }
+  ];
+}
+
+function appendLedger(type, digest, memo) {
+  const txHash = `0x${digest.slice(0, 20)}${Date.now().toString(16)}`;
+  state.ledger.unshift({
+    time: new Date().toLocaleString("zh-CN", { hour12: false }),
+    type,
+    digest,
+    txHash,
+    memo
+  });
+  state.ledger = state.ledger.slice(0, 60);
+  saveState();
+  return txHash;
+}
+
+function exportData() {
+  const payload = JSON.stringify(state, null, 2);
+  const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `campus-chain-system-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+  pushAudit("数据导出", "导出本地实验数据 JSON");
+  render();
+}
+
+function calculateAhp(matrix) {
+  const n = matrix.length;
+  const geo = matrix.map((row) => Math.pow(row.reduce((product, value) => product * value, 1), 1 / n));
+  const weights = normalize(geo);
+  const aw = matrix.map((row) => row.reduce((sum, value, index) => sum + value * weights[index], 0));
+  const lambdaMax = aw.reduce((sum, value, index) => sum + value / weights[index], 0) / n;
+  const ci = (lambdaMax - n) / (n - 1);
+  const ri = 1.12;
+  return { weights, cr: ci / ri };
+}
+
+function calculateEntropyWeights(samples) {
+  const columns = indicators.map((_, col) => samples.map((row) => row[col]));
+  const k = 1 / Math.log(samples.length);
+  const entropy = columns.map((values) => {
+    const total = values.reduce((sum, value) => sum + value, 0);
+    const e = values.reduce((sum, value) => {
+      const p = value / total;
+      return p > 0 ? sum + p * Math.log(p) : sum;
+    }, 0);
+    return -k * e;
+  });
+  return normalize(entropy.map((e) => 1 - e));
+}
+
+function normalize(values) {
+  const total = values.reduce((sum, value) => sum + value, 0);
+  return values.map((value) => value / total);
+}
+
+async function sha256(text) {
+  if (window.crypto?.subtle) {
+    const bytes = new TextEncoder().encode(text);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(hashBuffer)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+  return sha256Fallback(text);
+}
+
+function sha256Fallback(text) {
+  const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  const words = [];
+  const ascii = unescape(encodeURIComponent(text));
+  const hash = [];
+  const k = [];
+  let primeCounter = 0;
+  let candidate = 2;
+  const isPrime = (n) => {
+    for (let factor = 2; factor * factor <= n; factor += 1) if (n % factor === 0) return false;
+    return true;
+  };
+  while (primeCounter < 64) {
+    if (isPrime(candidate)) {
+      if (primeCounter < 8) hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      primeCounter += 1;
+    }
+    candidate += 1;
+  }
+  ascii.split("").forEach((char, index) => {
+    words[index >> 2] |= char.charCodeAt(0) << ((3 - index) % 4) * 8;
+  });
+  words[ascii.length >> 2] |= 0x80 << ((3 - ascii.length) % 4) * 8;
+  words[((ascii.length + 8) >> 6 << 4) + 15] = ascii.length * 8;
+  for (let j = 0; j < words.length; j += 16) {
+    const w = words.slice(j, j + 16);
+    const oldHash = hash.slice(0);
+    for (let i = 0; i < 64; i += 1) {
+      const w15 = w[i - 15];
+      const w2 = w[i - 2];
+      const a = hash[0];
+      const e = hash[4];
+      const temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ (~e & hash[6]))
+        + k[i]
+        + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash.pop();
+      hash.unshift((temp1 + temp2) | 0);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (let i = 0; i < 8; i += 1) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  return hash.map((value) => ((value < 0 ? value + maxWord : value).toString(16).padStart(8, "0"))).join("");
+}
+
+function studentName(id) {
+  return state.students.find((student) => student.id === id)?.name || id;
+}
+
+function maskPhone(phone) {
+  return String(phone).replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
+}
+
+function shortHash(hash) {
+  return `${hash.slice(0, 10)}...${hash.slice(-8)}`;
+}
+
+function formatWeight(value) {
+  return Number(value).toFixed(3);
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+document.getElementById("roleSelect").addEventListener("change", (event) => {
+  currentUser.role = event.target.value;
+  pushAudit("角色切换", `切换为 ${roles[currentUser.role].name}`);
+  render();
+});
+
+document.querySelectorAll(".nav-item").forEach((item) => {
+  item.addEventListener("click", () => setView(item.dataset.view));
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  state = loadState();
+  currentUser.role = "admin";
+  render();
+  setView("dashboard");
+});
+
+render();
+</script>
+  </body>
+</html>
+

@@ -1,0 +1,601 @@
+<!-- 文件：src/main/resources/static/index.html -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户管理系统</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Microsoft YaHei', sans-serif;
+      background-color: #f8f2f7;
+      color: #333;
+    }
+
+    /* 头部样式 */
+    .header {
+      background-color: #e964a5;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .header .date {
+      font-size: 0.9rem;
+    }
+
+    /* 主体内容 */
+    .main-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .welcome {
+      padding: 20px;
+      background-color: #fff3f8;
+      border-bottom: 1px solid #eee;
+      color: #e964a5;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+
+    /* 查询区域 */
+    .search-container {
+      padding: 20px;
+      background-color: #fdf5fd;
+      border-bottom: 1px solid #eee;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      width: 200px;
+    }
+
+    .search-btn, .reset-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .search-btn {
+      background-color: #e964a5;
+      color: white;
+    }
+
+    .reset-btn {
+      background-color: #c278d3;
+      color: white;
+    }
+
+    /* 表格样式 */
+    .table-container {
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f9d8f3;
+      color: #e964a5;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f9f0f8;
+      transition: background-color 0.3s ease;
+    }
+
+    tr:nth-child(even) {
+      background-color: #fdf5fd;
+    }
+
+    /* 操作按钮样式 */
+    .operation-btn {
+      padding: 4px 8px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .delete-btn {
+      background-color: #f46b99;
+      color: white;
+    }
+
+    .update-btn {
+      background-color: #c278d3;
+      color: white;
+    }
+
+    .add-btn {
+      background-color: #e964a5;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 10px 0;
+      display: inline-block;
+    }
+
+    /* 表单模态框样式 */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 500px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #e964a5;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .form-actions {
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background-color: #e964a5;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .btn-secondary {
+      background-color: #c278d3;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* 底部样式 */
+    .footer {
+      background-color: #e964a5;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body><div style="background:#171717;color:white;padding:13px;font:14px Arial"><a style="color:white" href="index.html#archive">← 返回作品集</a>　课程原页面 · 示例数据，仅本次访问有效</div>
+  <div class="header">
+    <h1>欢迎用户</h1>
+    <span class="date" id="currentDate"></span>
+  </div>
+
+  <div class="main-container">
+    <h2 class="welcome">Welcome!</h2>
+
+    <!-- 查询区域 -->
+    <div class="search-container">
+      <form class="search-form" id="searchForm">
+        <input type="text" class="search-input" id="searchName" placeholder="请输入姓名进行搜索">
+        <button type="submit" class="search-btn">查询</button>
+        <button type="button" class="reset-btn" id="resetBtn">重置</button>
+      </form>
+    </div>
+
+    <div class="table-container">
+      <table id="userTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>用户名</th>
+            <th>分组</th>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="userData">
+          <!-- 数据将通过 JavaScript 动态填充 -->
+        </tbody>
+      </table>
+
+      <button class="add-btn" onclick="showAddForm()">添加员工信息</button>
+    </div>
+  </div>
+
+  <!-- 添加/编辑用户模态框 -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">添加员工信息</h2>
+      <form id="userForm">
+        <input type="hidden" id="userId">
+        <div class="form-group">
+          <label for="username">用户名 *</label>
+          <input type="text" id="username" required>
+          <div class="error-message" id="usernameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="password">分组 *</label>
+          <input type="text" id="password" required>
+          <div class="error-message" id="passwordError"></div>
+        </div>
+        <div class="form-group">
+          <label for="name">姓名 *</label>
+          <input type="text" id="name" required>
+          <div class="error-message" id="nameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="age">年龄 *</label>
+          <input type="number" id="age" min="1" max="120" required>
+          <div class="error-message" id="ageError"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>gcc@edu.com</p>
+  </div>
+
+  <script>
+let rows=[{id:1,name:'陈同学',username:'demo01',age:20,password:'A'},{id:2,name:'林同学',username:'demo02',age:21,password:'B'}],nextId=3;
+const safe=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+async function demoStore(url,opts={}){
+const p=new URL(url,'https://demo.invalid'),id=Number(p.pathname.split('/').pop()),match=p.searchParams.get('name')||'';
+if(opts.method==='DELETE')rows=rows.filter(x=>x.id!==id);
+if(opts.body){const u=JSON.parse(opts.body);if(u.id)rows=rows.map(x=>x.id===Number(u.id)?{...u,id:Number(u.id)}:x);else rows.push({...u,id:nextId++})}
+return {ok:true,json:async()=>id?rows.find(x=>x.id===id):rows.filter(x=>x.name.includes(match))}
+}
+
+    // 设置当前日期
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('zh-CN');
+
+    // 获取用户数据
+    async function fetchUsers() {
+      try {
+        const response = await demoStore('/api/users');
+        if (response.ok) {
+          const users = await response.json();
+          renderUsers(users);
+        } else {
+          console.error('获取用户数据失败:', response.status);
+        }
+      } catch (error) {
+        console.error('网络请求错误:', error);
+      }
+    }
+
+    // 根据姓名搜索用户
+  async function searchUsersByName(name) {
+    try {
+      const url = name ?
+        `/api/users/search?name=${encodeURIComponent(name)}` :
+        '/api/users';
+
+      const response = await demoStore(url);
+      if (response.ok) {
+        const users = await response.json();
+        renderUsers(users);
+      } else {
+        console.error('搜索用户失败:', response.status);
+      }
+    } catch (error) {
+      console.error('搜索用户时出错:', error);
+    }
+  }
+
+
+    // 渲染用户数据到表格
+    function renderUsers(users) {
+      const tbody = document.getElementById("userData");
+      tbody.innerHTML = "";
+
+      users.forEach(user => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${user.id}</td>
+          <td>${safe(user.username)}</td>
+          <td>${safe(user.password)}</td>
+          <td>${safe(user.name)}</td>
+          <td>${user.age}</td>
+          <td>
+            <button class="operation-btn delete-btn" onclick="deleteUser(${user.id})">删除</button>
+            <button class="operation-btn update-btn" onclick="editUser(${user.id})">更新</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // 删除用户
+    async function deleteUser(id) {
+      if (confirm('您确定要删除该人员的信息吗?')) {
+        try {
+          const response = await demoStore(`/api/users/${id}`, {
+            method: 'DELETE'
+          });
+
+          if (response.ok) {
+            fetchUsers(); // 重新加载数据
+            alert('删除成功');
+          } else {
+            alert('删除失败');
+          }
+        } catch (error) {
+          console.error('删除用户时出错:', error);
+          alert('删除过程中出现错误');
+        }
+      }
+    }
+
+    // 编辑用户
+    async function editUser(id) {
+      try {
+        const response = await demoStore(`/api/users/${id}`);
+        const user = await response.json();
+
+        // 填充表单数据
+        document.getElementById('userId').value = user.id;
+        document.getElementById('username').value = user.username;
+        document.getElementById('password').value = user.password;
+        document.getElementById('name').value = user.name;
+        document.getElementById('age').value = user.age;
+
+        // 更改模态框标题
+        document.getElementById('modalTitle').textContent = '编辑员工信息';
+
+        // 显示模态框
+        document.getElementById('userModal').style.display = 'block';
+      } catch (error) {
+        console.error('获取用户信息失败:', error);
+      }
+    }
+
+    // 显示添加表单
+    function showAddForm() {
+      // 清空表单
+      document.getElementById('userForm').reset();
+      document.getElementById('userId').value = '';
+      document.getElementById('modalTitle').textContent = '添加员工信息';
+
+      // 清除错误信息
+      clearErrors();
+
+      // 显示模态框
+      document.getElementById('userModal').style.display = 'block';
+    }
+
+    // 关闭模态框
+    function closeModal() {
+      document.getElementById('userModal').style.display = 'none';
+    }
+
+    // 清除表单错误信息
+    function clearErrors() {
+      const errorElements = document.querySelectorAll('.error-message');
+      errorElements.forEach(el => {
+        el.style.display = 'none';
+        el.textContent = '';
+      });
+    }
+
+    // 验证表单
+    function validateForm() {
+      clearErrors();
+      let isValid = true;
+
+      // 验证用户名
+      const username = document.getElementById('username').value.trim();
+      if (!username) {
+        document.getElementById('usernameError').textContent = '用户名不能为空';
+        document.getElementById('usernameError').style.display = 'block';
+        isValid = false;
+      }
+
+      // 验证分组
+      const password = document.getElementById('password').value;
+      if (!password) {
+        document.getElementById('passwordError').textContent = '分组不能为空';
+        document.getElementById('passwordError').style.display = 'block';
+        isValid = false;
+      }
+
+      // 验证姓名
+      const name = document.getElementById('name').value.trim();
+      if (!name) {
+        document.getElementById('nameError').textContent = '姓名不能为空';
+        document.getElementById('nameError').style.display = 'block';
+        isValid = false;
+      } else if (name.length < 2 || name.length > 10) {
+        document.getElementById('nameError').textContent = '姓名长度必须为2-10位';
+        document.getElementById('nameError').style.display = 'block';
+        isValid = false;
+      }
+
+      // 验证年龄
+      const age = document.getElementById('age').value;
+      if (!age) {
+        document.getElementById('ageError').textContent = '年龄不能为空';
+        document.getElementById('ageError').style.display = 'block';
+        isValid = false;
+      } else if (age < 1 || age > 120) {
+        document.getElementById('ageError').textContent = '年龄必须在1-120之间';
+        document.getElementById('ageError').style.display = 'block';
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    // 保存用户（新增或更新）
+    async function saveUser(event) {
+      event.preventDefault();
+
+      // 验证表单
+      if (!validateForm()) {
+        return;
+      }
+
+      // 构造用户对象
+      const user = {
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value,
+        name: document.getElementById('name').value.trim(),
+        age: parseInt(document.getElementById('age').value)
+      };
+
+      // 如果是更新操作，需要ID
+      const userId = document.getElementById('userId').value;
+      if (userId) {
+        user.id = parseInt(userId);
+      }
+
+      // 发送请求
+      try {
+        const response = await demoStore('/api/users', {
+          method: userId ? 'PUT' : 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(user)
+        });
+
+        if (response.ok) {
+          closeModal();
+          fetchUsers(); // 重新加载数据
+          alert(userId ? '更新成功' : '添加成功');
+        } else {
+          alert('保存失败');
+        }
+      } catch (error) {
+        console.error('保存用户时出错:', error);
+        alert('保存过程中出现错误');
+      }
+    }
+
+    // 页面加载完成后获取用户数据
+    window.onload = () => {
+      fetchUsers();
+
+      // 绑定表单提交事件
+      document.getElementById('userForm').addEventListener('submit', saveUser);
+
+      // 绑定搜索表单提交事件
+      document.getElementById('searchForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('searchName').value.trim();
+        if (name) {
+          searchUsersByName(name);
+        } else {
+          fetchUsers();
+        }
+      });
+
+      // 绑定重置按钮点击事件
+      document.getElementById('resetBtn').addEventListener('click', function() {
+        document.getElementById('searchName').value = '';
+        fetchUsers();
+      });
+
+      // 点击模态框外部关闭模态框
+      window.onclick = function(event) {
+        const modal = document.getElementById('userModal');
+        if (event.target == modal) {
+          closeModal();
+        }
+      }
+    };
+  </script>
+</body>
+</html>

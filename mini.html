@@ -1,0 +1,711 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>微信小程序首页 · 网页适配，点击卡片进入 H5</title><style>body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}/* ========== 首页 - 深蓝色科幻主题 ========== */
+
+/* 页面容器 */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a1628 0%, #0d1f3c 50%, #122a4a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========== 背景装饰 - 蓝色圆圈 ========== */
+.bg-decor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10.666666666666666cqw);
+}
+
+.bg-circle-1 {
+  width: 53.333333333333336cqw;
+  height: 53.333333333333336cqw;
+  background: rgba(58, 138, 238, 0.15);
+  top: -13.333333333333334cqw;
+  right: -13.333333333333334cqw;
+}
+
+.bg-circle-2 {
+  width: 40cqw;
+  height: 40cqw;
+  background: rgba(58, 138, 238, 0.1);
+  top: 40cqw;
+  left: -10.666666666666666cqw;
+}
+
+.bg-circle-3 {
+  width: 33.333333333333336cqw;
+  height: 33.333333333333336cqw;
+  background: rgba(58, 138, 238, 0.08);
+  bottom: 26.666666666666668cqw;
+  right: -8cqw;
+}
+
+.bg-streak {
+  position: absolute;
+  width: 40cqw;
+  height: 0.5333333333333333cqw;
+  background: linear-gradient(90deg, transparent, rgba(58, 138, 238, 0.2), transparent);
+  transform: rotate(-30deg);
+}
+
+.bg-streak-1 {
+  top: 16cqw;
+  right: 5.333333333333333cqw;
+}
+
+.bg-streak-2 {
+  top: 24cqw;
+  right: 10.666666666666666cqw;
+  width: 26.666666666666668cqw;
+  background: linear-gradient(90deg, transparent, rgba(58, 138, 238, 0.15), transparent);
+}
+
+/* ========== 状态栏 ========== */
+.status-bar {
+  width: 100%;
+}
+
+/* ========== 标题区域 ========== */
+.header {
+  padding: 2.6666666666666665cqw 5.333333333333333cqw 4.266666666666667cqw;
+}
+
+.header-title {
+  font-size: 5.6cqw;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.5;
+  letter-spacing: 0.26666666666666666cqw;
+}
+
+.header-subtitle {
+  font-size: 3.466666666666667cqw;
+  color: #f59e0b;
+  margin-top: 1.0666666666666667cqw;
+  line-height: 1.4;
+}
+
+/* ========== 卡片区域 ========== */
+.card-area {
+  padding: 0 3.7333333333333334cqw;
+  position: relative;
+  z-index: 1;
+}
+
+/* 通用卡片样式 - 半透明背景 */
+.card {
+  border-radius: 2.6666666666666665cqw;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.13333333333333333cqw solid rgba(255, 255, 255, 0.1);
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.card-title {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.0666666666666667cqw;
+}
+
+.card-subtitle {
+  font-size: 2.4cqw;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.13333333333333333cqw;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ========== 会议介绍 - 全宽大卡片 ========== */
+.card-intro {
+  width: 100%;
+  height: 34.666666666666664cqw;
+  background: linear-gradient(135deg, #2a5aae, #3a8aee);
+  margin-bottom: 2.6666666666666665cqw;
+  box-shadow: 0 1.0666666666666667cqw 4.266666666666667cqw rgba(58, 138, 238, 0.3);
+  border: none;
+}
+
+.card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 4.8cqw;
+  position: relative;
+}
+
+.card-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.card-text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.card-intro .card-title {
+  color: #ffffff;
+}
+
+.card-intro .card-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2.1333333333333333cqw;
+  padding: 1.0666666666666667cqw 3.2cqw;
+  border: 0.26666666666666666cqw solid rgba(255, 255, 255, 0.5);
+  border-radius: 4cqw;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-text {
+  font-size: 2.933333333333333cqw;
+  color: #ffffff;
+  margin-right: 1.0666666666666667cqw;
+}
+
+.btn-arrow {
+  font-size: 3.2cqw;
+  color: #ffffff;
+}
+
+/* 会议介绍图标 - 柱状图 */
+.card-icon-area {
+  width: 26.666666666666668cqw;
+  height: 24cqw;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.icon-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6cqw;
+  height: 18.666666666666668cqw;
+  padding-top: 5.333333333333333cqw;
+  justify-content: center;
+}
+
+.chart-bar {
+  width: 3.2cqw;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+  border-radius: 0.8cqw 0.8cqw 0 0;
+}
+
+.icon-cylinder {
+  position: absolute;
+  bottom: 0;
+  right: 1.3333333333333333cqw;
+}
+
+.cylinder-ring {
+  width: 6.666666666666667cqw;
+  height: 1.8666666666666667cqw;
+  border: 0.4cqw solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  margin-top: -0.8cqw;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ========== 两列网格布局 ========== */
+.card-grid {
+  display: flex;
+  gap: 2.6666666666666665cqw;
+}
+
+.card-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6666666666666665cqw;
+}
+
+.card-col-left {
+  flex: 1.15;
+}
+
+.card-col-right {
+  flex: 0.85;
+}
+
+/* ========== 会议日程卡片 ========== */
+.card-schedule {
+  flex: 1;
+  min-height: 40cqw;
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  box-shadow: 0 1.0666666666666667cqw 4.266666666666667cqw rgba(245, 158, 11, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4cqw;
+  border: none;
+}
+
+.card-schedule .card-title {
+  color: #ffffff;
+}
+
+.card-schedule .card-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 放大镜图标 */
+.icon-magnifier {
+  position: relative;
+  width: 16cqw;
+  height: 16cqw;
+  margin-left: auto;
+  margin-top: 2.6666666666666665cqw;
+}
+
+.mag-glass {
+  width: 10.666666666666666cqw;
+  height: 10.666666666666666cqw;
+  border: 0.8cqw solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 1.3333333333333333cqw;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mag-handle {
+  width: 1.0666666666666667cqw;
+  height: 5.333333333333333cqw;
+  background: rgba(255, 255, 255, 0.6);
+  position: absolute;
+  bottom: 0;
+  right: 2cqw;
+  transform: rotate(45deg);
+  border-radius: 0.5333333333333333cqw;
+}
+
+/* ========== 电子参会证卡片 ========== */
+.card-badge {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  box-shadow: 0 1.0666666666666667cqw 4.266666666666667cqw rgba(37, 99, 235, 0.3);
+  padding: 3.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 26.666666666666668cqw;
+  border: none;
+}
+
+.card-badge .card-title {
+  color: #ffffff;
+}
+
+.card-badge .card-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 人物图标 */
+.icon-person {
+  position: relative;
+  width: 10.666666666666666cqw;
+  height: 10.666666666666666cqw;
+  margin-left: auto;
+  margin-top: 2.1333333333333333cqw;
+}
+
+.person-head {
+  width: 5.333333333333333cqw;
+  height: 5.333333333333333cqw;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  margin: 0 auto 1.0666666666666667cqw;
+}
+
+.person-body {
+  width: 7.466666666666667cqw;
+  height: 3.7333333333333334cqw;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 3.7333333333333334cqw 3.7333333333333334cqw 0 0;
+  margin: 0 auto;
+}
+
+/* ========== 座位/酒店卡片 ========== */
+.card-seating {
+  background: linear-gradient(135deg, #0369a1, #0ea5e9);
+  box-shadow: 0 1.0666666666666667cqw 4.266666666666667cqw rgba(14, 165, 233, 0.3);
+  padding: 3.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 26.666666666666668cqw;
+  border: none;
+}
+
+.card-seating .card-title {
+  color: #ffffff;
+}
+
+.card-seating .card-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 建筑图标 */
+.icon-building {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8cqw;
+  margin-left: auto;
+  margin-top: 2.1333333333333333cqw;
+}
+
+.building-floor {
+  height: 2.1333333333333333cqw;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 0.5333333333333333cqw;
+}
+
+.building-floor:nth-child(1) { width: 5.333333333333333cqw; }
+.building-floor:nth-child(2) { width: 7.466666666666667cqw; }
+.building-floor:nth-child(3) { width: 6.4cqw; }
+
+/* ========== 参会路线卡片 ========== */
+.card-route {
+  background: linear-gradient(135deg, #047857, #10b981);
+  box-shadow: 0 1.0666666666666667cqw 4.266666666666667cqw rgba(16, 185, 129, 0.3);
+  padding: 3.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 26.666666666666668cqw;
+  border: none;
+}
+
+.card-route .card-title {
+  color: #ffffff;
+}
+
+.card-route .card-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 地图图标 */
+.icon-map {
+  position: relative;
+  width: 10.666666666666666cqw;
+  height: 10.666666666666666cqw;
+  margin-left: auto;
+  margin-top: 2.1333333333333333cqw;
+}
+
+.map-pin {
+  width: 3.2cqw;
+  height: 3.2cqw;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  position: absolute;
+  top: 1.3333333333333333cqw;
+  left: 3.7333333333333334cqw;
+}
+
+.map-circle {
+  width: 8cqw;
+  height: 8cqw;
+  border: 0.5333333333333333cqw solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  left: 1.3333333333333333cqw;
+}
+
+/* ========== 图文直播卡片 ========== */
+.card-live {
+  background: linear-gradient(135deg, #0e8a8a, #14b5b5);
+  box-shadow: 0 1.0666666666666667cqw 4.266666666666667cqw rgba(20, 181, 181, 0.3);
+  padding: 3.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 26.666666666666668cqw;
+  border: none;
+}
+
+.card-live .card-title {
+  color: #ffffff;
+}
+
+.card-live .card-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 相机图标 */
+.icon-camera {
+  position: relative;
+  width: 10.666666666666666cqw;
+  height: 8cqw;
+  margin-left: auto;
+  margin-top: 2.1333333333333333cqw;
+}
+
+.cam-body {
+  width: 9.333333333333334cqw;
+  height: 6.4cqw;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 1.0666666666666667cqw;
+  position: absolute;
+  bottom: 0;
+  left: 0.6666666666666666cqw;
+}
+
+.cam-lens {
+  width: 4cqw;
+  height: 4cqw;
+  border: 0.5333333333333333cqw solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  position: absolute;
+  top: 1.0666666666666667cqw;
+  left: 3.3333333333333335cqw;
+}
+
+/* 签到卡片 */
+.card-checkin {
+  background: linear-gradient(135deg, #2a5aae, #3a8aee);
+  box-shadow: 0 1.0666666666666667cqw 4.266666666666667cqw rgba(58, 138, 238, 0.3);
+  padding: 3.7333333333333334cqw 4.266666666666667cqw;
+  margin-top: 1.0666666666666667cqw;
+  border: none;
+}
+
+.card-checkin .card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-checkin .card-title {
+  font-size: 4.533333333333333cqw;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 1.0666666666666667cqw;
+}
+
+.card-checkin .card-subtitle {
+  font-size: 2.6666666666666665cqw;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5333333333333333cqw;
+  margin-bottom: 2.1333333333333333cqw;
+}
+
+.card-checkin .card-btn {
+  display: flex;
+  align-items: center;
+  gap: 1.0666666666666667cqw;
+}
+
+.card-checkin .btn-text {
+  font-size: 3.2cqw;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.card-checkin .btn-arrow {
+  font-size: 3.7333333333333334cqw;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 勾选图标 */
+.icon-check {
+  width: 10.666666666666666cqw;
+  height: 10.666666666666666cqw;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.check-mark {
+  width: 4.8cqw;
+  height: 2.6666666666666665cqw;
+  border-left: 0.6666666666666666cqw solid #ffffff;
+  border-bottom: 0.6666666666666666cqw solid #ffffff;
+  transform: rotate(-45deg);
+  margin-top: -0.8cqw;
+}
+
+/* ========== 底部 ========== */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6.4cqw 5.333333333333333cqw 8cqw;
+  gap: 2.6666666666666665cqw;
+}
+
+.footer-line {
+  width: 10.666666666666666cqw;
+  height: 0.26666666666666666cqw;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.footer-text {
+  font-size: 2.933333333333333cqw;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+}
+body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inline-size}[data-target]{cursor:pointer}</style><body><div style="position:relative;z-index:12;font:14px/1.6 Arial,sans-serif;background:#101722;color:white;padding:12px 4%;display:flex;gap:18px;flex-wrap:wrap"><a style="color:white" href="index.html#works">← 作品集</a> 微信小程序首页 · 网页适配，点击卡片进入 H5</div><div class="device"><div class="page">
+  <!-- 背景装饰 -->
+  <div class="bg-decor">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+    <div class="bg-streak bg-streak-1"></div>
+    <div class="bg-streak bg-streak-2"></div>
+  </div>
+
+  <!-- 状态栏占位 -->
+  <div class="status-bar" style="height: 12px;"></div>
+
+  <!-- 标题区域 -->
+  <div class="header">
+    <div class="header-title">新加坡国立大学广州研究院</div>
+  </div>
+
+  <!-- 功能卡片区 -->
+  <div class="card-area">
+    <!-- 会议介绍 - 全宽大卡片 -->
+    <div class="card card-intro" tabindex="0" role="link" data-target="overview">
+      <div class="card-content">
+        <div class="card-text">
+          <div class="card-title">创新技术交流会</div>
+          <div class="card-subtitle">CONFERENCE OVERVIEW</div>
+          <div class="card-btn">
+            <span class="btn-text">立即查看</span>
+            <span class="btn-arrow">›</span>
+          </div>
+        </div>
+        <div class="card-icon-area">
+          <div class="icon-3d icon-chart">
+            <div class="chart-bar" style="height: 60%;"></div>
+            <div class="chart-bar" style="height: 80%;"></div>
+            <div class="chart-bar" style="height: 45%;"></div>
+            <div class="chart-bar" style="height: 90%;"></div>
+            <div class="chart-bar" style="height: 70%;"></div>
+          </div>
+          <div class="icon-3d icon-cylinder">
+            <div class="cylinder-ring"></div>
+            <div class="cylinder-ring"></div>
+            <div class="cylinder-ring"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 两列卡片区 -->
+    <div class="card-grid">
+      <!-- 左列 -->
+      <div class="card-col card-col-left">
+        <!-- 会议日程 - 高卡片 -->
+        <div class="card card-schedule card-tall" tabindex="0" role="link" data-target="schedule">
+          <div class="card-text">
+            <div class="card-title">会议日程</div>
+            <div class="card-subtitle">MEETING<br/>SCHEDULE</div>
+          </div>
+          <div class="card-icon-area">
+            <div class="icon-3d icon-magnifier">
+              <div class="mag-glass"></div>
+              <div class="mag-handle"></div>
+            </div>
+          </div>
+        </div>
+        <!-- 座位/酒店 -->
+        <div class="card card-seating" tabindex="0" role="link" data-target="services">
+          <div class="card-text">
+            <div class="card-title">座位/酒店</div>
+            <div class="card-subtitle">SEATING<br/>HOTEL</div>
+          </div>
+          <div class="card-icon-area">
+            <div class="icon-3d icon-building">
+              <div class="building-floor"></div>
+              <div class="building-floor"></div>
+              <div class="building-floor"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右列 -->
+      <div class="card-col card-col-right">
+        <!-- 电子参会证 -->
+        <div class="card card-badge" tabindex="0" role="link" data-target="badge">
+          <div class="card-text">
+            <div class="card-title">电子参会证</div>
+            <div class="card-subtitle">ELECTRONIC<br/>CONFERENCE<br/>CARD</div>
+          </div>
+          <div class="card-icon-area">
+            <div class="icon-3d icon-person">
+              <div class="person-head"></div>
+              <div class="person-body"></div>
+            </div>
+          </div>
+        </div>
+        <!-- 参会路线 -->
+        <div class="card card-route" tabindex="0" role="link" data-target="route">
+          <div class="card-text">
+            <div class="card-title">参会路线</div>
+            <div class="card-subtitle">CONFERENCE<br/>ROUTE</div>
+          </div>
+          <div class="card-icon-area">
+            <div class="icon-3d icon-map">
+              <div class="map-pin"></div>
+              <div class="map-circle"></div>
+            </div>
+          </div>
+        </div>
+        <!-- 图文直播 -->
+        <div class="card card-live" tabindex="0" role="link" data-target="live">
+          <div class="card-text">
+            <div class="card-title">图文直播</div>
+            <div class="card-subtitle">THE DIAGRAM<br/>TEXT IS LIVE</div>
+          </div>
+          <div class="card-icon-area">
+            <div class="icon-3d icon-camera">
+              <div class="cam-body"></div>
+              <div class="cam-lens"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-text">本活动提供技术支持</div>
+    <div class="footer-line"></div>
+  </div>
+</div>
+</div><dialog>演示环境未接入现场直播。<form method="dialog"><button>关闭</button></form></dialog><script>document.querySelectorAll('[data-target]').forEach(b=>{b.onclick=()=>{if(b.dataset.target==='live')return document.querySelector('dialog').showModal();location.href='event.html#'+b.dataset.target};b.onkeydown=e=>{if(e.key==='Enter')b.click()}})</script></body></html>

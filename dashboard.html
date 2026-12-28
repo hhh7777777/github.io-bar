@@ -1,0 +1,277 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>管理看板 · 模拟签到统计</title><style>body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.empty-card {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overview-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  padding: 24px;
+  color: #fff;
+  background: linear-gradient(135deg, #004386 0%, #0f766e 100%);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(15, 61, 96, 0.18);
+}
+
+.hero-main {
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 13px;
+  opacity: 0.78;
+  margin-bottom: 10px;
+}
+
+.hero-main h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.checkin-panel {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+}
+
+.checkin-top,
+.checkin-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkin-top span,
+.checkin-detail {
+  font-size: 13px;
+  opacity: 0.86;
+}
+
+.checkin-top strong {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.metric-card {
+  min-height: 126px;
+  padding: 18px;
+  text-align: left;
+  border: 1px solid #e6ebf2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.metric-label {
+  display: block;
+  color: #667085;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.metric-card strong {
+  display: block;
+  color: #101828;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.metric-card small {
+  display: block;
+  margin-top: 14px;
+  color: #7a8797;
+  font-size: 12px;
+}
+
+.metric-card.success strong {
+  color: #15803d;
+}
+
+.metric-card.danger strong {
+  color: #dc2626;
+}
+
+.metric-card.primary strong {
+  color: #004386;
+}
+
+.content-grid {
+  display: block;
+}
+
+.section-card {
+  border-radius: 8px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.updated-at {
+  color: #667085;
+  font-size: 12px;
+  text-align: right;
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 8px;
+}
+
+.todo-item.urgent {
+  background: #fff7f7;
+  border-color: #ffd6d6;
+}
+
+.todo-item strong {
+  margin-right: 8px;
+  font-size: 24px;
+  color: #101828;
+}
+
+.todo-item span {
+  color: #475467;
+}
+
+@media (max-width: 1280px) {
+  .overview-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-hero {
+    padding: 18px;
+  }
+}
+body{background:#f3f6f9}.dashboard-page{padding:4%;max-width:1320px;margin:auto}.section-card{background:white;padding:20px}progress{accent-color:#16a34a;width:100%}</style><body><div style="position:relative;z-index:12;font:14px/1.6 Arial,sans-serif;background:#101722;color:white;padding:12px 4%;display:flex;gap:18px;flex-wrap:wrap"><a style="color:white" href="index.html#works">← 作品集</a> 管理看板 · 模拟签到统计</div><div style="text-align:center;padding:12px"><a href="event.html">进入参会端 ↗</a></div><div id="app"></div><script src="vue.js"></script><script>const {computed,onMounted,onUnmounted,ref,reactive}=Vue;Vue.createApp({template:"\n  <div class=\"dashboard-page\" >\n    \n\n    <template v-if=\"data.activity\">\n      <section class=\"overview-hero\">\n        <div class=\"hero-main\">\n          <div class=\"eyebrow\">当前活动</div>\n          <h2>{{ data.activity?.title || '-' }}</h2>\n          <div class=\"hero-meta\">\n            <span v-if=\"data.activityTime\">{{ data.activityTime }}</span>\n            <span v-if=\"data.activityLocation\">{{ data.activityLocation }}</span>\n          </div>\n        </div>\n        <div class=\"checkin-panel\">\n          <div class=\"checkin-top\">\n            <span>签到完成率</span>\n            <strong>{{ checkInRate }}%</strong>\n          </div>\n          <progress :value=\"checkInRate\" max=\"100\"></progress>\n          <div class=\"checkin-detail\">\n            <span>已签到 {{ data.checkedInCount || 0 }}</span>\n            <span>未签到 {{ data.notCheckedInCount || 0 }}</span>\n          </div>\n        </div>\n      </section>\n\n      <section class=\"metric-grid\">\n        <div\n          v-for=\"item in metrics\"\n          :key=\"item.label\"\n          class=\"metric-card\"\n          :class=\"item.tone\"\n        >\n          <span class=\"metric-label\">{{ item.label }}</span>\n          <strong>{{ item.value }}</strong>\n          <small>{{ item.hint }}</small>\n        </div>\n      </section>\n\n      <section class=\"content-grid\">\n        <div class=\"section-card\" shadow=\"never\">\n          <div>\n            <div class=\"section-header\">\n              <span>待处理重点</span>\n            </div>\n          </div>\n          <div class=\"todo-list\">\n            <div class=\"todo-item urgent\">\n              <div>\n                <strong>{{ data.notCheckedInCount || 0 }}</strong>\n                <span>人未签到</span>\n              </div>\n              <span type=\"danger\" effect=\"light\">现场关注</span>\n            </div>\n            <div class=\"todo-item\">\n              <div>\n                <strong>{{ data.scheduleCount || 0 }}</strong>\n                <span>条会议日程</span>\n              </div>\n              <span type=\"info\" effect=\"light\">小程序同步展示</span>\n            </div>\n            <div class=\"todo-item\">\n              <div>\n                <strong>{{ data.liveImageCount || 0 }}</strong>\n                <span>张图文直播图片</span>\n              </div>\n              <span type=\"success\" effect=\"light\">前台可见</span>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <div class=\"updated-at\">数据更新于 {{ formattedUpdatedAt }}，页面每 10 秒自动刷新。</div>\n    </template>\n  </div>\n",setup(){
+
+
+
+
+const getDashboard=async()=>{const n=Number(localStorage.getItem('portfolio-sign')==='yes')+38;return {activity:{title:'创新技术交流会'},activityLocation:'演示展厅',activityTime:'09:00 - 12:00',attendeeCount:50,checkedInCount:n,notCheckedInCount:50-n,checkInRate:n*2,scheduleCount:2,liveImageCount:0,updatedAt:Date.now()}}
+const data = ref({})
+const loading = ref(false)
+
+const checkInRate = computed(() => Number(data.value.checkInRate || 0))
+
+const metrics = computed(() => [
+  {
+    label: '参会人数',
+    value: data.value.attendeeCount || 0,
+    hint: '导入名单总数',
+    tone: 'primary'
+  },
+  {
+    label: '已签到',
+    value: data.value.checkedInCount || 0,
+    hint: '现场已完成签到',
+    tone: 'success'
+  },
+  {
+    label: '未签到',
+    value: data.value.notCheckedInCount || 0,
+    hint: '需要现场跟进',
+    tone: 'danger'
+  },
+  {
+    label: '会议日程',
+    value: data.value.scheduleCount || 0,
+    hint: '小程序会议日程',
+    tone: 'neutral'
+  },
+  {
+    label: '图文直播',
+    value: data.value.liveImageCount || 0,
+    hint: '现场图片数量',
+    tone: 'neutral'
+  }
+])
+
+const formattedUpdatedAt = computed(() => formatDateTime(data.value.updatedAt))
+
+const formatDateTime = (value) => {
+  if (!value) return '-'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  const pad = (num) => String(num).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+const load = async () => {
+  loading.value = true
+  try {
+    data.value = await getDashboard()
+  } finally {
+    loading.value = false
+  }
+}
+
+
+
+let refreshTimer
+onMounted(() => {
+  load()
+  refreshTimer = window.setInterval(load, 10000)
+})
+onUnmounted(() => {
+  window.clearInterval(refreshTimer)
+})
+
+return {data,checkInRate,metrics,formattedUpdatedAt}}}).mount('#app')</script></body></html>
