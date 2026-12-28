@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>微信小程序首页 · 网页适配，点击卡片进入 H5</title><style>body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}/* ========== 首页 - 深蓝色科幻主题 ========== */
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>会议服务 · 小程序网页演示</title><style>body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}/* ========== 首页 - 深蓝色科幻主题 ========== */
 
 /* 页面容器 */
 .page {
@@ -575,7 +575,7 @@
   color: rgba(255, 255, 255, 0.4);
   white-space: nowrap;
 }
-body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inline-size}[data-target]{cursor:pointer}</style><body><div style="position:relative;z-index:12;font:14px/1.6 Arial,sans-serif;background:#101722;color:white;padding:12px 4%;display:flex;gap:18px;flex-wrap:wrap"><a style="color:white" href="index.html#works">← 作品集</a> 微信小程序首页 · 网页适配，点击卡片进入 H5</div><div class="device"><div class="page">
+body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inline-size}[data-target]{cursor:pointer}.bar{background:#071c36;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,32px);padding:13px 4px;font:14px/1.5 Arial,sans-serif}.bar a{color:white;text-decoration:none}.bar a:hover{text-decoration:underline}.bar a:focus-visible{outline:2px solid orange}body{margin:0}.hit{position:absolute;inset:0;display:block;z-index:12;border-radius:inherit}.hit:focus-visible{outline:3px solid #ffc154;outline-offset:-5px}.card:has(.hit:hover){filter:brightness(1.14)}[hidden]{display:none!important}.sub{padding:22px;min-height:calc(100vh - 47px);background:linear-gradient(#092c63,#081731);color:white}.sub a{color:#cde6ff;text-decoration:none}.sub h1{font-size:26px;margin:30px 0 20px}.sheet{background:white;color:#122d52;padding:22px;border-radius:16px;margin-bottom:20px;line-height:1.8}.sheet h2{margin:0;font-size:20px}.sheet p{margin:10px 0}.sheet time{color:#1669af;display:block;font-weight:700}.sheet p+p{padding-top:12px;border-top:1px solid #e1e8f0}.sheet button,.sheet a{padding:10px 14px;background:#075599;color:white;border:none;display:block;border-radius:8px;font-size:16px;cursor:pointer;margin-top:15px;text-align:center}.sub small{display:block;margin:16px 0;color:#abc4e9}.sheet .pass{font:700 34px Arial;color:#046e89;margin:15px 0}.scene{padding:30px 20px;background:linear-gradient(130deg,#073e78,#078679);color:white;border-radius:8px;letter-spacing:1px}</style><body><div class="bar"><a href="index.html#works">← 作品集</a><a href="mini.html">小程序</a><a href="event.html">双语 H5</a><a href="dashboard.html">管理后台</a></div><div class="device"><div class="page">
   <!-- 背景装饰 -->
   <div class="bg-decor">
     <div class="bg-circle bg-circle-1"></div>
@@ -590,13 +590,13 @@ body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inlin
 
   <!-- 标题区域 -->
   <div class="header">
-    <div class="header-title">新加坡国立大学广州研究院</div>
+    <div class="header-title">会议服务中心 · 演示</div>
   </div>
 
   <!-- 功能卡片区 -->
   <div class="card-area">
     <!-- 会议介绍 - 全宽大卡片 -->
-    <div class="card card-intro" tabindex="0" role="link" data-target="overview">
+    <div class="card card-intro"><a class="hit" data-target="overview" href="#overview" aria-label="会议介绍"></a>
       <div class="card-content">
         <div class="card-text">
           <div class="card-title">创新技术交流会</div>
@@ -628,7 +628,7 @@ body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inlin
       <!-- 左列 -->
       <div class="card-col card-col-left">
         <!-- 会议日程 - 高卡片 -->
-        <div class="card card-schedule card-tall" tabindex="0" role="link" data-target="schedule">
+        <div class="card card-schedule card-tall"><a class="hit" data-target="schedule" href="#schedule" aria-label="会议日程"></a>
           <div class="card-text">
             <div class="card-title">会议日程</div>
             <div class="card-subtitle">MEETING<br/>SCHEDULE</div>
@@ -641,7 +641,7 @@ body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inlin
           </div>
         </div>
         <!-- 座位/酒店 -->
-        <div class="card card-seating" tabindex="0" role="link" data-target="services">
+        <div class="card card-seating"><a class="hit" data-target="services" href="#services" aria-label="座位与酒店"></a>
           <div class="card-text">
             <div class="card-title">座位/酒店</div>
             <div class="card-subtitle">SEATING<br/>HOTEL</div>
@@ -659,7 +659,7 @@ body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inlin
       <!-- 右列 -->
       <div class="card-col card-col-right">
         <!-- 电子参会证 -->
-        <div class="card card-badge" tabindex="0" role="link" data-target="badge">
+        <div class="card card-badge"><a class="hit" data-target="badge" href="#badge" aria-label="电子参会证"></a>
           <div class="card-text">
             <div class="card-title">电子参会证</div>
             <div class="card-subtitle">ELECTRONIC<br/>CONFERENCE<br/>CARD</div>
@@ -672,7 +672,7 @@ body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inlin
           </div>
         </div>
         <!-- 参会路线 -->
-        <div class="card card-route" tabindex="0" role="link" data-target="route">
+        <div class="card card-route"><a class="hit" data-target="route" href="#route" aria-label="参会路线"></a>
           <div class="card-text">
             <div class="card-title">参会路线</div>
             <div class="card-subtitle">CONFERENCE<br/>ROUTE</div>
@@ -685,10 +685,10 @@ body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inlin
           </div>
         </div>
         <!-- 图文直播 -->
-        <div class="card card-live" tabindex="0" role="link" data-target="live">
+        <div class="card card-live"><a class="hit" data-target="live" href="#live" aria-label="图文直播"></a>
           <div class="card-text">
             <div class="card-title">图文直播</div>
-            <div class="card-subtitle">THE DIAGRAM<br/>TEXT IS LIVE</div>
+            <div class="card-subtitle">LIVE UPDATES</div>
           </div>
           <div class="card-icon-area">
             <div class="icon-3d icon-camera">
@@ -704,8 +704,29 @@ body{background:#e9ebf0}.device{max-width:455px;margin:auto;container-type:inlin
   <!-- 底部 -->
   <div class="footer">
     <div class="footer-line"></div>
-    <div class="footer-text">本活动提供技术支持</div>
+    <div class="footer-text">仅使用虚构活动及示例身份</div>
     <div class="footer-line"></div>
   </div>
 </div>
-</div><dialog>演示环境未接入现场直播。<form method="dialog"><button>关闭</button></form></dialog><script>document.querySelectorAll('[data-target]').forEach(b=>{b.onclick=()=>{if(b.dataset.target==='live')return document.querySelector('dialog').showModal();location.href='event.html#'+b.dataset.target};b.onkeydown=e=>{if(e.key==='Enter')b.click()}})</script></body></html>
+</div><script>const demoFlag='portfolio-sign';let mem=false;function signed(){try{return localStorage.getItem(demoFlag)==='yes'}catch{return mem}}function mark(v){mem=v;try{localStorage.setItem(demoFlag,v?'yes':'no')}catch{}}(function(){
+const root=document.querySelector('.device'),home=root.querySelector('.page'),panel=document.createElement('main');
+panel.className='sub';root.appendChild(panel);
+const pages={
+overview:['会议介绍','<h2>创新技术交流会</h2><p>09:00 – 12:00 · 演示展厅</p><p>从产品原型到应用实践，本次交流会设主题演讲和圆桌交流两个环节。</p><a href="#schedule">查看日程 →</a>'],
+schedule:['会议日程','<p><time>09:00 – 10:00</time>主题演讲 · 主厅</p><p><time>10:30 – 12:00</time>圆桌交流 · 主厅</p><a href="#route">查看参会路线 →</a>'],
+services:['座位 / 酒店','<h2>演示嘉宾</h2><div class="pass">主厅 · A16</div><p>用餐区域　示例餐厅 · 03 桌</p><p>住宿安排　示例酒店，凭演示参会证咨询服务台。</p><a href="#badge">查看电子参会证 →</a>'],
+badge:['电子参会证','<h2>创新技术交流会</h2><div class="pass">DEMO-01</div><p>演示嘉宾　·　主厅 A16</p>'],
+route:['参会路线','<h2>演示展厅</h2><p>01　从展厅南门进入</p><p>02　前往一楼接待台签到</p><p>03　沿指引进入主厅</p><a href="#services">查看座位 →</a>'],
+live:['图文直播','<div class="scene">TECH FORUM<br><strong>创新技术交流会</strong></div><p><time>10:30</time>圆桌交流开始，讨论产品原型与用户反馈。</p><p><time>09:00</time>主厅开场，欢迎各位演示嘉宾。</p>']
+};
+function render(){
+const key=location.hash.slice(1),v=Object.prototype.hasOwnProperty.call(pages,key)?pages[key]:null;
+panel.hidden=!v;home.hidden=!!v;document.title=(v?v[0]:'会议服务')+' · 小程序网页演示';
+if(v){
+panel.innerHTML='<a href="#home">‹ 返回小程序首页</a><h1>'+v[0]+'</h1><div class="sheet">'+v[1]+(key==='badge'?(signed()?'<p role="status">已模拟签到</p><a href="dashboard.html">查看签到看板 →</a>':'<button id="sign">模拟签到</button>'):'')+'</div><small>作品集演示 · 信息均为虚构，不连接实际会务系统。</small>';
+const btn=document.getElementById('sign');if(btn)btn.onclick=()=>{mark(true);render()}
+}
+window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',render);window.addEventListener('pageshow',render);window.addEventListener('storage',render);render()
+})()</script></body></html>

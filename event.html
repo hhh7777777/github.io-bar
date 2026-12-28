@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>会议 H5 · 仅使用示例身份</title><style>body{margin:0;font-family:Arial,sans-serif}*{box-sizing:border-box}:root {
   font-family: 'Segoe UI', 'PingFang SC', sans-serif;
-  --nus-blue: #003d7c;
-  --nus-blue-dark: #001f3f;
-  --nus-blue-light: #005aa9;
-  --nus-orange: #ef7c00;
-  --nus-orange-text: #9a4d00;
+  --event-blue: #003d7c;
+  --event-blue-dark: #001f3f;
+  --event-blue-light: #005aa9;
+  --event-orange: #ef7c00;
+  --event-orange-text: #9a4d00;
   color: #1f2937;
   background:
     radial-gradient(circle at top left, rgba(239, 124, 0, 0.18), transparent 30%),
@@ -59,7 +59,7 @@ body {
 }
 
 .query-kicker {
-  color: var(--nus-blue) !important;
+  color: var(--event-blue) !important;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -67,7 +67,7 @@ body {
 
 .eyebrow {
   letter-spacing: 0.14em;
-  color: var(--nus-orange-text);
+  color: var(--event-orange-text);
   font-size: 12px;
 }
 
@@ -92,7 +92,7 @@ h1 {
 .ghost,
 .nav button {
   background: rgba(0, 61, 124, 0.1);
-  color: var(--nus-blue-dark);
+  color: var(--event-blue-dark);
 }
 
 .ghost {
@@ -116,7 +116,7 @@ h1 {
 
 .nav button.active,
 .primary {
-  background: linear-gradient(135deg, var(--nus-blue), var(--nus-blue-light));
+  background: linear-gradient(135deg, var(--event-blue), var(--event-blue-light));
   color: white;
 }
 
@@ -208,7 +208,7 @@ input {
   }
 }
 
-</style><body><div style="position:relative;z-index:12;font:14px/1.6 Arial,sans-serif;background:#101722;color:white;padding:12px 4%;display:flex;gap:18px;flex-wrap:wrap"><a style="color:white" href="index.html#works">← 作品集</a> 会议 H5 · 仅使用示例身份</div><div style="text-align:center;padding:12px"><a href="dashboard.html">查看管理看板 ↗</a></div><div id="app"></div><script src="vue.js"></script><script>const {computed,onMounted,onUnmounted,ref,reactive}=Vue;Vue.createApp({template:"\n  <div class=\"shell\">\n    <section class=\"card query-card\">\n      <div class=\"query-heading\">\n        <div>\n          <p class=\"query-kicker\">{{ t.queryKicker }}</p>\n          <h2>{{ t.queryTitle }}</h2>\n          <p>{{ t.queryHint }}</p>\n        </div>\n        <button class=\"ghost\" @click=\"toggleLang\">{{ language === 'en' ? '中文' : 'English' }}</button>\n      </div>\n      <div class=\"query-grid\">\n        <input readonly v-model=\"query.phone\" :placeholder=\"t.phonePlaceholder\" maxlength=\"20\" @keyup.enter=\"search\" />\n        <button class=\"primary\" :disabled=\"loading\" @click=\"search\">{{ loading ? '...' : t.search }}</button>\n      </div>\n      <p v-if=\"error\" class=\"error-text\">{{ error }}</p>\n    </section>\n\n    <header class=\"hero\">\n      <div>\n        <p class=\"eyebrow\">{{ t.heroEyebrow }}</p>\n        <h1>{{ localized(activity, 'title') || t.heroTitle }}</h1>\n        <p class=\"summary\">{{ localized(activity, 'description') || t.heroSummary }}</p>\n      </div>\n    </header>\n\n    <nav class=\"nav\">\n      <button v-for=\"item in sections\" :key=\"item\" :class=\"{ active: current === item }\" @click=\"current = item\">\n        {{ t[item] }}\n      </button>\n    </nav>\n\n    <main class=\"content\">\n      <section v-if=\"current === 'overview'\" class=\"card-grid\">\n        <article class=\"card\">\n          <h2>{{ t.overview }}</h2>\n          <p>{{ localized(activity, 'description') || '-' }}</p>\n          <p v-if=\"activityTime\"><strong>{{ t.activityTime }}:</strong> {{ activityTime }}</p>\n          <p v-if=\"localized(activity, 'location')\"><strong>{{ t.location }}:</strong> {{ localized(activity, 'location') }}</p>\n          <p v-if=\"localized(activity, 'organizer')\"><strong>{{ t.organizer }}:</strong> {{ localized(activity, 'organizer') }}</p>\n          <p v-if=\"localized(activity, 'jointOrganizer')\"><strong>{{ t.jointOrganizer }}:</strong> {{ localized(activity, 'jointOrganizer') }}</p>\n          <p v-if=\"localized(activity, 'coOrganizer')\"><strong>{{ t.coOrganizer }}:</strong> {{ localized(activity, 'coOrganizer') }}</p>\n          <p v-if=\"localized(activity, 'guidingUnit')\"><strong>{{ t.guidingUnit }}:</strong> {{ localized(activity, 'guidingUnit') }}</p>\n          <p v-if=\"localized(activity, 'assistingUnit')\"><strong>{{ t.assistingUnit }}:</strong> {{ localized(activity, 'assistingUnit') }}</p>\n          <p v-if=\"localized(activity, 'supportingUnit')\"><strong>{{ t.supportingUnit }}:</strong> {{ localized(activity, 'supportingUnit') }}</p>\n        </article>\n        <article class=\"card\">\n          <h2>{{ t.schedule }}</h2>\n          <ul class=\"plain-list\">\n            <li v-for=\"item in schedules.slice(0, 4)\" :key=\"item._id\">{{ item.date }} {{ item.startTime }} {{ localized(item, 'title') }}</li>\n          </ul>\n        </article>\n      </section>\n\n      <section v-else-if=\"current === 'schedule'\" class=\"card\">\n        <h2>{{ t.schedule }}</h2>\n        <div v-for=\"item in schedules\" :key=\"item._id\" class=\"schedule-row\">\n          <div>{{ item.date }}</div>\n          <div>{{ item.startTime }} - {{ item.endTime }}</div>\n          <div>{{ localized(item, 'title') }}</div>\n          <div>{{ localized(item, 'location') }}</div>\n          <div v-if=\"localized(item, 'speaker')\">{{ t.speaker }}: {{ localized(item, 'speaker') }}</div>\n          <div v-if=\"localized(item, 'speakerIntro')\" class=\"speaker-intro\">{{ t.speakerIntro }}: {{ localized(item, 'speakerIntro') }}</div>\n          <div v-if=\"localized(item, 'remark')\">{{ t.remark }}: {{ localized(item, 'remark') }}</div>\n        </div>\n      </section>\n\n      <section v-else-if=\"current === 'badge' || current === 'services'\" class=\"card\">\n        <h2>{{ current === 'badge' ? t.badge : t.services }}</h2>\n        <div v-if=\"attendee\" class=\"attendee-panel\">\n          <p><strong>{{ localized(attendee, 'name') }}</strong> · {{ localized(attendee, 'organization') || '-' }}</p>\n          <p>{{ t.identity }}: {{ localized(attendee, 'identityType') || '-' }}</p>\n          <p>{{ t.code }}: {{ attendee.attendeeCode }}</p>\n          <p>{{ t.seat }}: {{ attendee.seatNo || '-' }}</p>\n          <p>{{ t.table }}: {{ attendee.tableNo || '-' }}</p>\n          <p>{{ t.diningPlace }}: {{ localized(attendee, 'diningPlace') || '-' }}</p>\n          <p>{{ t.hotel }}: {{ localized(attendee, 'hotelName') || '-' }}</p>\n          <p>{{ t.room }}: {{ attendee.roomNo || '-' }}</p>\n          <p v-if=\"localized(attendee, 'remark')\">{{ t.remark }}: {{ localized(attendee, 'remark') }}</p>\n          <p>{{ t.voucher }}: {{ attendee.qrContent || '-' }}</p>\n        </div>\n        <p v-else class=\"empty-text\">{{ t.queryFirst }}</p>\n      </section>\n\n      <section v-else-if=\"current === 'route'\" class=\"card\">\n        <h2>{{ t.route }}</h2>\n        <p>{{ localized(activity, 'location') || '-' }}</p>\n        <p>{{ localized(activity, 'trafficInfo') || '-' }}</p>\n        <p>{{ t.contact }}: {{ activity.contactPhone || '-' }}</p>\n      </section>\n\n      <section v-else class=\"card\">\n        <h2>{{ t.contact }}</h2>\n        <p>{{ localized(activity, 'contactPerson') || '-' }}</p>\n        <p>{{ activity.contactPhone || '-' }}</p>\n        <p>{{ localized(activity, 'location') || '-' }}</p>\n      </section>\n    </main>\n  </div>\n",setup(){
+.bar{background:#071c36;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,32px);padding:13px 4px;font:14px/1.5 Arial,sans-serif}.bar a{color:white;text-decoration:none}.bar a:hover{text-decoration:underline}.bar a:focus-visible{outline:2px solid orange}body{margin:0}.query-grid{align-items:center}.example{font-size:15px;color:#365573}.primary{min-height:42px}.nav{gap:8px}.nav button{padding:10px 14px}.content{scroll-margin-top:12px}@media(max-width:640px){.shell{padding:12px}.card,.hero{padding:16px;border-radius:13px}.nav{gap:6px}.nav button{font-size:13px;padding:9px 11px}.hero h1{font-size:24px}}</style><body><div class="bar"><a href="index.html#works">← 作品集</a><a href="mini.html">小程序</a><a href="event.html">双语 H5</a><a href="dashboard.html">管理后台</a></div><div id="app"></div><script src="vue.js"></script><script>const demoFlag='portfolio-sign';let mem=false;function signed(){try{return localStorage.getItem(demoFlag)==='yes'}catch{return mem}}function mark(v){mem=v;try{localStorage.setItem(demoFlag,v?'yes':'no')}catch{}};const {computed,onMounted,onUnmounted,ref,reactive}=Vue;Vue.createApp({template:"\n  <div class=\"shell\">\n    <section class=\"card query-card\">\n      <div class=\"query-heading\">\n        <div>\n          <p class=\"query-kicker\">{{ t.queryKicker }}</p>\n          <h2>{{ t.queryTitle }}</h2>\n          <p>{{ t.queryHint }}</p>\n        </div>\n        <button class=\"ghost\" @click=\"toggleLang\">{{ language === 'en' ? '中文' : 'English' }}</button>\n      </div>\n      <div class=\"query-grid\">\n        <span class=\"example\">DEMO-01 · {{ language===\"zh\"?\"演示嘉宾\":\"Demo guest\" }}</span>\n        <button class=\"primary\" :disabled=\"loading\" @click=\"search\">{{ loading ? '...' : t.search }}</button>\n      </div>\n      <p v-if=\"error\" class=\"error-text\">{{ error }}</p>\n    </section>\n\n    <header class=\"hero\">\n      <div>\n        <p class=\"eyebrow\">{{ t.heroEyebrow }}</p>\n        <h1>{{ localized(activity, 'title') || t.heroTitle }}</h1>\n        <p class=\"summary\">{{ localized(activity, 'description') || t.heroSummary }}</p>\n      </div>\n    </header>\n\n    <nav class=\"nav\">\n      <button v-for=\"item in sections\" :key=\"item\" :class=\"{ active: current === item }\" @click=\"go(item)\">\n        {{ t[item] }}\n      </button>\n    </nav>\n\n    <main class=\"content\">\n      <section v-if=\"current === 'overview'\" class=\"card-grid\">\n        <article class=\"card\">\n          <h2>{{ t.overview }}</h2>\n          <p>{{ localized(activity, 'description') || '-' }}</p>\n          <p v-if=\"activityTime\"><strong>{{ t.activityTime }}:</strong> {{ activityTime }}</p>\n          <p v-if=\"localized(activity, 'location')\"><strong>{{ t.location }}:</strong> {{ localized(activity, 'location') }}</p>\n          <p v-if=\"localized(activity, 'organizer')\"><strong>{{ t.organizer }}:</strong> {{ localized(activity, 'organizer') }}</p>\n          <p v-if=\"localized(activity, 'jointOrganizer')\"><strong>{{ t.jointOrganizer }}:</strong> {{ localized(activity, 'jointOrganizer') }}</p>\n          <p v-if=\"localized(activity, 'coOrganizer')\"><strong>{{ t.coOrganizer }}:</strong> {{ localized(activity, 'coOrganizer') }}</p>\n          <p v-if=\"localized(activity, 'guidingUnit')\"><strong>{{ t.guidingUnit }}:</strong> {{ localized(activity, 'guidingUnit') }}</p>\n          <p v-if=\"localized(activity, 'assistingUnit')\"><strong>{{ t.assistingUnit }}:</strong> {{ localized(activity, 'assistingUnit') }}</p>\n          <p v-if=\"localized(activity, 'supportingUnit')\"><strong>{{ t.supportingUnit }}:</strong> {{ localized(activity, 'supportingUnit') }}</p>\n        </article>\n        <article class=\"card\">\n          <h2>{{ t.schedule }}</h2>\n          <ul class=\"plain-list\">\n            <li v-for=\"item in schedules.slice(0, 4)\" :key=\"item._id\">{{ item.date }} {{ item.startTime }} {{ localized(item, 'title') }}</li>\n          </ul>\n        </article>\n      </section>\n\n      <section v-else-if=\"current === 'schedule'\" class=\"card\">\n        <h2>{{ t.schedule }}</h2>\n        <div v-for=\"item in schedules\" :key=\"item._id\" class=\"schedule-row\">\n          <div>{{ item.date }}</div>\n          <div>{{ item.startTime }} - {{ item.endTime }}</div>\n          <div>{{ localized(item, 'title') }}</div>\n          <div>{{ localized(item, 'location') }}</div>\n          <div v-if=\"localized(item, 'speaker')\">{{ t.speaker }}: {{ localized(item, 'speaker') }}</div>\n          <div v-if=\"localized(item, 'speakerIntro')\" class=\"speaker-intro\">{{ t.speakerIntro }}: {{ localized(item, 'speakerIntro') }}</div>\n          <div v-if=\"localized(item, 'remark')\">{{ t.remark }}: {{ localized(item, 'remark') }}</div>\n        </div>\n      </section>\n\n      <section v-else-if=\"current === 'badge' || current === 'services'\" class=\"card\">\n        <h2>{{ current === 'badge' ? t.badge : t.services }}</h2>\n        <div v-if=\"attendee\" class=\"attendee-panel\"><p role=\"status\" v-if=\"done\">{{language===\"zh\"?\"已模拟签到\":\"Demo check-in complete\"}}</p>\n          <p><strong>{{ localized(attendee, 'name') }}</strong> · {{ localized(attendee, 'organization') || '-' }}</p>\n          <p>{{ t.identity }}: {{ localized(attendee, 'identityType') || '-' }}</p>\n          <p>{{ t.code }}: {{ attendee.attendeeCode }}</p>\n          <p>{{ t.seat }}: {{ attendee.seatNo || '-' }}</p>\n          <p>{{ t.table }}: {{ attendee.tableNo || '-' }}</p>\n          <p>{{ t.diningPlace }}: {{ localized(attendee, 'diningPlace') || '-' }}</p>\n          <p>{{ t.hotel }}: {{ localized(attendee, 'hotelName') || '-' }}</p>\n          <p>{{ t.room }}: {{ attendee.roomNo || '-' }}</p>\n          <p v-if=\"localized(attendee, 'remark')\">{{ t.remark }}: {{ localized(attendee, 'remark') }}</p>\n          <p>{{ t.voucher }}: {{ attendee.qrContent || '-' }}</p>\n        </div>\n        <button v-else class=\"primary\" @click=\"search\">{{ t.search }}</button>\n      </section>\n\n      <section v-else-if=\"current === 'route'\" class=\"card\">\n        <h2>{{ t.route }}</h2>\n        <p>{{ localized(activity, 'location') || '-' }}</p>\n        <p>{{ localized(activity, 'trafficInfo') || '-' }}</p>\n        \n      </section>\n\n      <section v-else-if=\"current==='live'\" class=\"card\"><h2>{{t.live}}</h2><p>10:30 · {{t.schedule}} / {{localized(schedules[1],'title')}}</p></section><section v-else class=\"card\">\n        <h2>{{ t.contact }}</h2>\n        <p>{{ localized(activity, 'contactPerson') || '-' }}</p>\n        \n        <p>{{ localized(activity, 'location') || '-' }}</p>\n      </section>\n    </main>\n  </div>\n",setup(){
 
 
 const dictionaries = {
@@ -221,13 +221,13 @@ const dictionaries = {
     badge: 'E-Pass',
     services: 'Seat Information',
     route: 'Route',
-    contact: 'Contact',
+    live:'Live updates',contact: 'Contact',
     queryKicker: 'ATTENDEE LOOKUP',
     queryTitle: 'Find your attendee information',
-    queryHint: 'Use the sample number below.',
-    queryFirst: 'Enter your phone number above to view this information.',
-    phonePlaceholder: 'Phone number (e.g. +12025550123)',
-    search: 'Search',
+    queryHint: 'Check in as a demo guest. No personal information is required.',
+
+
+    search: 'Demo check-in',
     activityTime: 'Time',
     location: 'Location',
     code: 'Attendee Code',
@@ -247,8 +247,8 @@ const dictionaries = {
     diningPlace: 'Dining Venue',
     hotel: 'Hotel',
     room: 'Room',
-    phoneRequired: 'Please enter your phone number',
-    phoneInvalid: 'Invalid phone number format'
+
+
   },
   zh: {
     heroEyebrow: '国际参会入口',
@@ -259,13 +259,13 @@ const dictionaries = {
     badge: '电子参会证',
     services: '座位信息',
     route: '参会路线',
-    contact: '联系方式',
+    live:'图文直播',contact: '联系方式',
     queryKicker: '参会信息查询',
     queryTitle: '查询电子参会证',
-    queryHint: '点击查询即可体验，无需填写个人信息。',
-    queryFirst: '请先在页面顶部输入手机号查询。',
-    phonePlaceholder: '请输入中国大陆手机号或国际手机号（如 +12025550123）',
-    search: '查询',
+    queryHint: '使用示例身份签到，无需填写个人信息。',
+
+
+    search: '模拟签到并查看',
     activityTime: '活动时间',
     location: '活动地点',
     code: '参会码',
@@ -285,8 +285,8 @@ const dictionaries = {
     diningPlace: '用餐地点',
     hotel: '酒店',
     room: '房间号',
-    phoneRequired: '请输入手机号',
-    phoneInvalid: '手机号格式不正确'
+
+
   }
 }
 
@@ -298,8 +298,8 @@ const language = ref((() => {
     return 'en'
   }
 })())
-const current = ref('overview')
-const sections = ['overview', 'schedule', 'badge', 'services', 'route', 'contact']
+dictionaries.zh.live='图文直播';dictionaries.en.live='Live updates';const current = ref('overview')
+const sections = ['overview', 'schedule', 'badge', 'services', 'route', 'live', 'contact']
 const activity = reactive({
   title: '', titleEn: '', description: '', descriptionEn: '', startTime: '',
   location: '', locationEn: '', trafficInfo: '', trafficInfoEn: '',
@@ -325,20 +325,16 @@ const localized = (item, field) => {
   return item[field] || item[`${field}En`] || ''
 }
 
-function load(){Object.assign(activity,{title:'创新技术交流会',titleEn:'Technology Forum',description:'作品集演示活动 · 使用预填号码体验参会证查询',descriptionEn:'Sample event. Use the prefilled number to view your pass.',location:'演示展厅',startTime:'09:00',endTime:'12:00',trafficInfo:'从展厅南门进入，前往一楼接待台。',contactPerson:'演示服务台'});schedules.value=[{_id:1,startTime:'09:00',endTime:'10:00',title:'主题演讲',titleEn:'Keynote',location:'主厅'},{_id:2,startTime:'10:30',endTime:'12:00',title:'圆桌交流',titleEn:'Roundtable',location:'主厅'}];query.phone='+12025550123';if(sections.includes(location.hash.slice(1)))current.value=location.hash.slice(1)}
+function load(){Object.assign(activity,{title:'创新技术交流会',titleEn:'Technology Forum',description:'作品集演示活动 · 使用演示身份体验签到',descriptionEn:'Sample event. Use a demo pass to check in.',location:'演示展厅',startTime:'09:00',endTime:'12:00',trafficInfo:'从展厅南门进入，前往一楼接待台。',contactPerson:'演示服务台'});schedules.value=[{_id:1,startTime:'09:00',endTime:'10:00',title:'主题演讲',titleEn:'Keynote',location:'主厅'},{_id:2,startTime:'10:30',endTime:'12:00',title:'圆桌交流',titleEn:'Roundtable',location:'主厅'}];sync()}
 const toggleLang = () => {
   language.value = language.value === 'en' ? 'zh' : 'en'
-  localStorage.setItem('portfolio_locale', language.value)
+  try{localStorage.setItem('portfolio_locale', language.value)}catch{}
 }
 
-const normalizePhone = (value) => {
-  const halfWidth = String(value || '')
-    .replace(/[０-９]/g, (char) => String(char.charCodeAt(0) - 0xfee0))
-    .replace(/＋/g, '+')
-  const normalized = halfWidth.trim().replace(/[()\s-]/g, '').replace(/^00(?=\d)/, '+')
-  return normalized.replace(/^\+86(?=1[3-9]\d{9}$)/, '')
-}
-
-const search=()=>{attendee.value={name:'演示嘉宾',nameEn:'Guest',identityType:'嘉宾',attendeeCode:'DEMO-01',seatNo:'A16',organization:'示例单位',tableNo:'03',qrContent:'DEMO-01'};current.value='badge';localStorage.setItem('portfolio-sign','yes')};onMounted(load)
-
-return {language,t,activity,schedules,query,search,loading,current,sections,localized,activityTime,attendee,toggleLang,error}}}).mount('#app')</script></body></html>
+const done=ref(false);
+const guest={name:'演示嘉宾',nameEn:'Guest',identityType:'嘉宾',attendeeCode:'DEMO-01',seatNo:'A16',organization:'示例单位',tableNo:'03',hotelName:'示例酒店',diningPlace:'示例餐厅',qrContent:'DEMO-01'};
+function sync(){const key=location.hash.slice(1);current.value=sections.includes(key)?key:'overview';attendee.value=guest;done.value=signed()}
+function go(key){current.value=key;if(location.hash!=='#'+key)location.hash=key}
+function search(){mark(true);done.value=true;go(current.value==='services'?'services':'badge');Vue.nextTick(()=>document.querySelector('.content')?.scrollIntoView?.({block:'nearest'}))}
+onMounted(()=>{load();for(let e of ['hashchange','pageshow','storage'])window.addEventListener(e,sync)})
+return {done,go,language,t,activity,schedules,query,search,loading,current,sections,localized,activityTime,attendee,toggleLang,error}}}).mount("#app")</script></body></html>

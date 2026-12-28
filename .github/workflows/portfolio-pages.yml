@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/portfolio-pages.yml']
+    paths: ['.github/workflows/portfolio-pages.yml', '*.html', 'vue.js', 'association.jpg']
 permissions:
   contents: read
   pages: write
