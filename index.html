@@ -29,8 +29,13 @@ dialog{max-height:85dvh;border-radius:0}dialog::backdrop{background:#0009}body:h
 main h1{animation:rise .55s both}.photo{animation:rise .6s .1s both}.identity,.featureLink{animation:rise .55s .2s both}.visual:hover .screen{transform:translateY(-3%) scale(1.025)}dialog[open],details[open] .cases{animation:rise .28s both}
 @supports(animation-timeline:view()){.work,#frame,#archive .entry{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 24%}}
 }
-#nextWork{margin-top:20px;font-weight:600;text-align:left}#nextWork[hidden]{display:none}.cases h3{font-weight:700}@media(max-width:390px){.actions{column-gap:10px;font-size:13px}.actions button{margin:0}nav{gap:12px}header>a{font-size:18px}} </style>
-<div class="wrap"><header id="top"><a href="#top">Yuting Hong</a><nav><a href="#works">作品</a><a href="#about">关于</a><a href="#contact">联系 ↗</a></nav></header>
+#nextWork{margin-top:20px;font-weight:600;text-align:left}#nextWork[hidden]{display:none}.cases h3{font-weight:700}@media(max-width:390px){.actions{column-gap:10px;font-size:13px}.actions button{margin:0}nav{gap:12px}header>a{font-size:18px}} 
+#campus{border-top:3px solid;display:grid;grid-template-columns:1fr 1.06fr;gap:6%;align-items:center;padding:4cqw 0}#campus figure{margin:0}#campus figure a{display:block;overflow:hidden}#campus img{display:block;width:100%;height:auto;transition:transform .5s}#campus figcaption{margin-top:10px;color:#555;font-size:13px}.milestone{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.milestone time{font:600 14px Arial;color:var(--b)}.milestone h3{margin:6px 0 8px;font-size:clamp(20px,1.7vw,29px)}.milestone p{font-size:16px;margin:0 0 10px}.milestone a{font-size:14px;border-bottom:1px solid;font-weight:bold}
+@media(prefers-reduced-motion:no-preference){#campus figure a:hover img{transform:scale(1.025)}}
+@media(max-width:850px){#campus{display:flex;flex-direction:column;gap:20px;align-items:stretch;padding:32px 0}.campus-copy{display:contents}#campus figure{order:1}.milestone:last-child{order:2}.milestone{margin:0}.milestone p{font-size:15px}}
+@media(max-width:680px){header nav{gap:3vw;font-size:clamp(12px,3.4vw,15px)}header>a{font-size:clamp(16px,4.7vw,20px)}}
+</style>
+<div class="wrap"><header id="top"><a href="#top">Yuting Hong</a><nav><a href="#works">作品</a><a href="#campus">校园</a><a href="#about">关于</a><a href="#contact">联系 ↗</a></nav></header>
 <main>
 <h1 aria-label="Yuting Hong"><svg viewBox="0 0 1160 482" aria-hidden="true">
 <defs>
@@ -59,6 +64,18 @@ main h1{animation:rise .55s both}.photo{animation:rise .6s .1s both}.identity,.f
 <a class="entry" href="users.html"><h3>用户管理系统</h3><p>用示例名单体验搜索、新增、编辑与删除。所有修改仅在当前页面生效。</p><span>↗</span></a>
 <a class="entry" href="https://github.com/hhh7777777/mintart"><h3>MintArt 数字艺术品拍卖</h3><p>用 Solidity 实现竞价、退款与结算，Flask 提供作品展示和上传页面。查看 GitHub 源码。</p><span>↗</span></a>
 <details><summary>查看各学年项目</summary><p>大一　<a href="https://github.com/hhh7777777/hhh7777777">个人消费管理系统 ↗</a>、Java 师生信息处理。</p><p>大二　超市管理系统、<a href="https://github.com/hhh7777777/src/tree/main/views">模拟电商前端 ↗</a>、Java Web 手办商城、路由与交换实验。</p><p>大三　<a href="sports.html">健康星球 ↗</a>、<a href="users.html">用户管理系统 ↗</a>、计时器 PCB 综合实验。</p></details></section>
+<section id="campus" aria-labelledby="campus-heading">
+<div class="campus-copy">
+<h2 id="campus-heading">校园经历</h2>
+<div class="milestone"><time datetime="2026-06-28">2026.06</time><h3>信息技术与应用协会会长</h3>
+<p>在广州商学院现代信息产业学院担任协会会长期间，我协调技术培训和学科竞赛，参与蓝桥杯校内赛务。6 月 28 日，我在换届大会上回顾了这一年的培训、校园信息化服务和竞赛工作。</p>
+<a href="https://ict.gcc.edu.cn/xygk/xydt/96f1f98aa68b4def9476ca00486ffc9e.htm" target="_blank" rel="noopener noreferrer">查看学院报道 ↗</a></div>
+<div class="milestone"><time datetime="2025">2025</time><h3>岭南美食的 AI 图像生成研究</h3>
+<p>作为项目成员，我参与整理实验记录和研究材料，关注 AI 生成的图像能否准确呈现岭南美食的外观与文化特征。项目获广州商学院“攀登计划”校级立项。</p>
+<a href="https://tw.gcc.edu.cn/docs/2025-06/832784a2a1aa41e3b36bb40de024fe4b.pdf#page=1" target="_blank" rel="noopener noreferrer">查看立项名单 · 第 9 项 ↗</a></div>
+</div>
+<figure><a href="association.jpg" target="_blank" rel="noopener" aria-label="打开换届大会合影原图"><img loading="lazy" src="association.jpg" width="1000" height="750" alt="信息技术与应用协会换届选举暨年度工作总结大会合影"></a><figcaption>协会换届大会合影　摄影／广州商学院现代信息产业学院</figcaption></figure>
+</section>
 <section id="about"><h2>关于我</h2><p>我在广州商学院学习计算机科学与技术（区块链方向），曾在新加坡国立大学广州创新研究院实习。我关注同一套系统里不同角色的需求。比如，参会者想知道自己是否签到成功、座位在哪里，工作人员则需要快速找出未签到的名单，处理现场异常。</p></section><section id="courses"><details><summary>专业课程与区块链课程设计</summary>
 <button class="lesson" data-work="1"><em class="mono">01</em><strong>软件工程</strong><span>把会前导入、现场签到和会后导出拆成独立功能，逐项测试。</span><small>会议管理后台 ↗</small></button>
 <button class="lesson" data-work="3"><em class="mono">02</em><strong>数据库原理</strong><span>关联学生、项目、实践材料与两位导师的评分记录，让评价有据可查。</span><small>校企协同系统 ↗</small></button>

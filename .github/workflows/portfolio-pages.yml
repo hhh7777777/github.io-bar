@@ -21,7 +21,7 @@ jobs:
       - name: Stage static files
         run: |
           mkdir public
-          cp index.html mini.html event.html dashboard.html validate.html sports.html users.html campus.html vue.js public/
+          cp index.html mini.html event.html dashboard.html validate.html sports.html users.html campus.html vue.js association.jpg public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
