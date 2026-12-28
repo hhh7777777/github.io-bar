@@ -34,7 +34,7 @@ main h1{animation:rise .55s both}.photo{animation:rise .6s .1s both}.identity,.f
 @media(prefers-reduced-motion:no-preference){#campus figure a:hover img{transform:scale(1.025)}}
 @media(max-width:850px){#campus{display:flex;flex-direction:column;gap:20px;align-items:stretch;padding:32px 0}.campus-copy{display:contents}#campus figure{order:1}.milestone:last-child{order:2}.milestone{margin:0}.milestone p{font-size:15px}}
 @media(max-width:680px){header nav{gap:3vw;font-size:clamp(12px,3.4vw,15px)}header>a{font-size:clamp(16px,4.7vw,20px)}}
-.v0>a{width:38%;height:135%;transform:rotate(-6deg)}.v0>a+a{transform:rotate(5deg);margin-top:6%}.v0>a>.screen{width:100%;height:100%;transform:none}.v0>a:focus-visible{outline:3px solid orange}.v0:hover>a>.screen{transform:none}.v0>a:hover>.screen{transform:translateY(-2%)}.visual iframe{pointer-events:none}</style>
+.v0>a{width:38%;height:135%;transform:rotate(-6deg)}.v0>a+a{transform:rotate(5deg);margin-top:6%}.v0>a>.screen{width:100%;height:100%;transform:none}.v0>a:focus-visible{outline:3px solid orange}.v0:hover>a>.screen{transform:none}.v0>a:hover>.screen{transform:translateY(-2%)}.visual iframe{pointer-events:none}.used{display:inline-block;vertical-align:middle;margin-left:12px;border:1px solid currentColor;padding:3px 8px;font:600 12px/1.4 Arial,sans-serif;white-space:nowrap}#checkin{scroll-margin-top:18px}@media(max-width:390px){.used{font-size:11px;margin-left:6px;padding:2px 4px}} </style>
 <div class="wrap"><header id="top"><a href="#top">Yuting Hong</a><nav><a href="#works">作品</a><a href="#campus">校园</a><a href="#about">关于</a><a href="#contact">联系 ↗</a></nav></header>
 <main>
 <h1 aria-label="Yuting Hong"><svg viewBox="0 0 1160 482" aria-hidden="true">
@@ -92,7 +92,7 @@ main h1{animation:rise .55s both}.photo{animation:rise .6s .1s both}.identity,.f
 const $=q=>document.querySelector(q);
 const projects=[
 ['会议签到小程序','微信小程序 · H5 · CloudBase','','',
-'现场排队时，参会者最先要确认的是自己有没有签到、座位在哪里。小程序支持手机号或参会码查询。核验成功后，系统记录签到状态并生成电子参会证。','日程、座位、路线和会议手册都可以从同一入口查看。遇到无法使用微信的场景，还可以通过 H5 页面访问。'],
+'在科研机构实习期间，我参与了会议签到系统的开发、云端部署和接口联调。系统已投入会议现场使用，支持微信小程序和 H5 两种参会方式。','参会者通过手机号或参会码完成核验，系统记录签到并生成电子参会证。工作人员可以在后台查看到场情况、筛选未签到人员，处理需要人工核对的记录。'],
 ['会议管理后台','Web 管理端 · Cloud Run · Excel','','',
 '会前，工作人员可以批量导入 Excel 名单、维护日程和上传会议手册。会议开始后，后台汇总签到人数，支持条件筛选和人工修正。','这套后台和参会小程序共用会议数据。会后可以导出名单，管理不同活动的记录。管理员账号支持审核与停用。'],
 ['共享信息库自动化校验工具','Python · Streamlit · Pandas · openpyxl','','',
@@ -101,13 +101,13 @@ const projects=[
 '学生提交实践材料后，校内教师与企业导师分别评分。系统将项目管理、材料存证、双源评分和结果查询连接起来，让评价过程可以回查。','毕业设计原型使用 Vue 和 Spring Boot 构建业务流程，结合 MySQL 与 Besu 联盟链保存业务信息和存证记录。研究部分关注学生如何理解评分来源、核对材料并提出复核请求。']
 ];
 const dlg=$('dialog'),demo=$('#demo');let checked=false,idx=0;
-const briefs=['我参与开发微信小程序和 H5 参会入口，把身份核验、电子参会证、座位查询和日程放到同一条参会流程里。','我参与开发名单导入、签到统计和状态修正功能。用参会端的示例身份签到后，打开看板即可核对人数变化。','我用 Python 统一九类信息的字段与标签。试用时把“部门”映射到“责任部门”，就能定位哪一行缺了部门信息。','我在毕业设计中把实践材料、教师评分与企业导师评分关联起来。切换四种角色，可以追溯一项成绩是怎样产生的。'];
+const briefs=['我参与开发的签到系统已用于会议现场。参会者核验身份后即可领取电子参会证，查看座位和日程。无法使用微信时，也可以从 H5 入口办理签到。','我参与开发名单导入、签到统计和状态修正功能。用参会端的示例身份签到后，打开看板即可核对人数变化。','我用 Python 统一九类信息的字段与标签。试用时把“部门”映射到“责任部门”，就能定位哪一行缺了部门信息。','我在毕业设计中把实践材料、教师评分与企业导师评分关联起来。切换四种角色，可以追溯一项成绩是怎样产生的。'];
 const links=[['mini.html','小程序演示','event.html','H5 参会端'],['dashboard.html','查看看板'],['validate.html','试用校验工具'],['campus.html','进入评价系统']];
 $('.grid').innerHTML=projects.map(([name],i)=>{
 let [href,label,other,otherLabel]=links[i];
 let preview=(url,width)=>'<div class="screen"><iframe aria-hidden="true" tabindex="-1" inert loading="lazy" title="'+name+'预览" src="'+url+'" data-width="'+width+'"></iframe></div>';
 const cover=i===0?'<div class="visual v0"><a href="mini.html" aria-label="打开小程序演示">'+preview('mini.html',405)+'</a><a href="event.html" aria-label="打开双语参会端">'+preview('event.html',405)+'</a></div>':'<a class="visual v'+i+'" href="'+href+'" aria-label="'+label+'">'+preview(href,[0,1200,1020,1350][i])+'</a>';
-return '<div class="work">'+cover+'<button class="card"><h3><small>0'+(i+2)+'</small>'+name+'</h3><span>↗</span></button><p>'+briefs[i]+'</p><div class="actions"><a href="'+href+'">'+label+' ↗</a>'+(other?'<a href="'+other+'">'+otherLabel+' ↗</a>':'')+'<button type="button" data-info="'+i+'">项目详情</button></div></div>'
+return '<div class="work" id="'+['checkin','operations','data-tool','evaluation'][i]+'">'+cover+'<button class="card"><h3><small>0'+(i+2)+'</small>'+name+(i===0?'<em class="used">已投入使用</em>':'')+'</h3><span>↗</span></button><p>'+briefs[i]+'</p><div class="actions"><a href="'+href+'">'+label+' ↗</a>'+(other?'<a href="'+other+'">'+otherLabel+' ↗</a>':'')+'<button type="button" data-info="'+i+'">项目详情</button></div></div>'
 }).join('');
 if('ResizeObserver' in window){
 const observer=new ResizeObserver(entries=>entries.forEach(({target,contentRect})=>{
@@ -130,7 +130,7 @@ const entries=[
 [['dashboard.html','打开管理看板'],['event.html','体验签到联动']],
 [['validate.html','试用表格校验']],
 [['campus.html','打开评价系统'],['https://github.com/hhh7777777/block','查看源码 ↗']]];
-demo.innerHTML='<p>'+['小程序与双语 H5 是两个独立的网页演示。六个功能入口均可体验，无需输入个人资料。','原管理看板使用演示数据。参会端查询后刷新看板，可查看签到人数变化。','网页版复现 Python 工具的 A01 表校验规则，支持粘贴 Excel 数据。','原版前端使用本地模拟账本，支持切换角色、提交材料和查看评分。'][idx]+'</p>'+entries[idx].map(([href,label])=>'<a class="primary" href="'+href+'">'+label+'</a>').join(' ')
+demo.innerHTML='<p>'+['公开演示使用虚构身份。打开小程序，选择「电子参会证」并点击「模拟签到」，即可在管理看板查看人数变化。','原管理看板使用演示数据。参会端查询后刷新看板，可查看签到人数变化。','网页版复现 Python 工具的 A01 表校验规则，支持粘贴 Excel 数据。','原版前端使用本地模拟账本，支持切换角色、提交材料和查看评分。'][idx]+'</p>'+entries[idx].map(([href,label])=>'<a class="primary" href="'+href+'">'+label+'</a>').join(' ')
 }
 $('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg&&!dlg.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentNode)){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
 $('#copy').onclick=async function(){let a=$('footer a');try{await navigator.clipboard.writeText(a.textContent);this.textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents(a);getSelection().removeAllRanges();getSelection().addRange(r);this.textContent='已选中，请复制'}setTimeout(()=>this.textContent='复制邮箱',2500)}
@@ -154,4 +154,5 @@ $('#frame').onclick=()=>{nextWork.hidden=true;
  demo.innerHTML='<small>项目涉及</small><b>设备调试　·　测试记录　·　交付支持</b>';dlg.showModal();dlg.scrollTop=0
 };
 document.querySelectorAll('a[href="#focus"]').forEach(a=>a.onclick=()=>$('#focus details').open=true);
+if(location.hash==='#checkin')requestAnimationFrame(()=>$('#checkin')?.scrollIntoView({block:'start'}));
 </script></html>
