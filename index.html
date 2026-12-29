@@ -138,7 +138,7 @@ main h1{animation:rise .55s both}.photo{animation:rise .6s .1s both}.identity,.f
 <div><b>荷兰 · 建材批发</b><h3>店员能省下多少时间？</h3><p>比较人工换签和远程改价的总工时。把异常处理和货架抽检也算进去，才能估计门店实际节省的时间。</p></div>
 <div><b>俄罗斯 · 连锁零售</b><h3>改价成功，显示就对了吗？</h3><p>按价签尺寸和商品类别分组，把设备回执和货架抽检分开记录。前者确认指令送达，后者核对价格和文字显示。</p></div>
 </div></details>
-<section class="labor" aria-labelledby="labor-title">
+<section id="labor" class="labor" aria-labelledby="labor-title">
   <div>
     <h3 id="labor-title">一次改价能省多少工时？</h3>
     <p>以荷兰建材门店的改价流程为例，拖动滑块，比较人工换签与远程改价的总工时。</p>
@@ -147,6 +147,7 @@ main h1{animation:rise .55s both}.photo{animation:rise .6s .1s both}.identity,.f
     <input id="batch" type="range" min="50" max="2000" step="50" value="500">
     <label for="exceptions">需要现场处理的比例 <output id="ratio" for="exceptions">5%</output></label>
     <input id="exceptions" type="range" min="0" max="50" step="1" value="5">
+    <button type="button" id="reset-comparison" style="min-height:44px;text-decoration:underline;text-underline-offset:4px">恢复示例</button>
   </div>
   <div class="comparison">
     <strong id="difference" aria-live="polite"></strong>
@@ -216,6 +217,10 @@ function updateComparison() {
   $('#remote-bar').style.width = remote / maximum * 100 + '%';
 }
 document.querySelectorAll('.labor input').forEach(input => input.addEventListener('input', updateComparison));
+$('#reset-comparison').onclick = () => {
+  for (const input of document.querySelectorAll('.labor input')) input.value = input.defaultValue;
+  updateComparison();
+};
 updateComparison();
 const projects=[
 ['会议签到小程序','微信小程序 · H5 · CloudBase','','',
